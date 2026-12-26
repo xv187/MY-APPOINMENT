@@ -62,7 +62,9 @@ footer{text-align:center;color:#818b96;font-size:12px;padding:0 15px 25px}
 </style>
 </head>
 <body>
-<header><div class="brand">✦ MY APPOINTMENT<small>BEAUTY SALON BOOKING</small></div><nav class="topnav"><select class="home-language" id="globalCountry" aria-label="Country / Država"></select><select class="home-language" id="homeLanguage" aria-label="Language"><option value="sr">Srpski</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pt">Português</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="hr">Hrvatski</option><option value="bs">Bosanski</option><option value="cnr">Crnogorski</option><option value="sl">Slovenščina</option><option value="mk">Македонски</option><option value="zh">简体中文</option></select><button class="btn secondary" id="navBook" type="button">Zakaži termin</button><button class="btn secondary" id="navOwner" type="button">Registracija salona</button><button class="btn secondary" id="navLogin" type="button">Prijava vlasnika</button></nav></header>
+<header><div class="brand">✦ MY APPOINTMENT<small>BEAUTY SALON BOOKING</small></div><nav class="topnav"><select id="country" class="home-language" aria-label="Country / Država" autocomplete="country">
+<option value="RS" selected>Srbija</option><option value="DE">Nemačka</option><option value="FR">Francuska</option><option value="IT">Italija</option><option value="ES">Španija</option><option value="GB">Ujedinjeno Kraljevstvo</option><option value="US">Sjedinjene Američke Države</option><option value="AT">Austrija</option><option value="CH">Švajcarska</option><option value="HR">Hrvatska</option><option value="BA">Bosna i Hercegovina</option><option value="ME">Crna Gora</option><option value="SI">Slovenija</option><option value="MK">Severna Makedonija</option><option value="NL">Holandija</option><option value="BE">Belgija</option><option value="PT">Portugal</option><option value="GR">Grčka</option><option value="TR">Turska</option><option value="PL">Poljska</option><option value="CZ">Češka</option><option value="SE">Švedska</option><option value="NO">Norveška</option><option value="DK">Danska</option><option value="AU">Australija</option><option value="CA">Kanada</option><option value="CN">Kina</option>
+</select><select class="home-language" id="homeLanguage" aria-label="Language"><option value="sr">Srpski</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pt">Português</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="hr">Hrvatski</option><option value="bs">Bosanski</option><option value="cnr">Crnogorski</option><option value="sl">Slovenščina</option><option value="mk">Македонски</option><option value="zh">简体中文</option></select><button class="btn secondary" id="navBook" type="button">Zakaži termin</button><button class="btn secondary" id="navOwner" type="button">Registracija salona</button><button class="btn secondary" id="navLogin" type="button">Prijava vlasnika</button></nav></header>
 <main>
 <section class="home-hero" id="homePanel">
   <div class="home-panel">
@@ -100,10 +102,7 @@ footer{text-align:center;color:#818b96;font-size:12px;padding:0 15px 25px}
 <h2 data-i18n="account">Kreirajte nalog vlasnika</h2>
 <p class="hint" data-i18n="accountHint">Ovi podaci pripadaju osobi koja upravlja salonom.</p>
 <div class="grid">
-<div class="field full"><label for="country" data-i18n="country">Država</label>
-<select id="country" autocomplete="country">
-<option value="RS" selected>Srbija</option><option value="DE">Nemačka</option><option value="FR">Francuska</option><option value="IT">Italija</option><option value="ES">Španija</option><option value="GB">Ujedinjeno Kraljevstvo</option><option value="US">Sjedinjene Američke Države</option><option value="AT">Austrija</option><option value="CH">Švajcarska</option><option value="HR">Hrvatska</option><option value="BA">Bosna i Hercegovina</option><option value="ME">Crna Gora</option><option value="SI">Slovenija</option><option value="MK">Severna Makedonija</option><option value="NL">Holandija</option><option value="BE">Belgija</option><option value="PT">Portugal</option><option value="GR">Grčka</option><option value="TR">Turska</option><option value="PL">Poljska</option><option value="CZ">Češka</option><option value="SE">Švedska</option><option value="NO">Norveška</option><option value="DK">Danska</option><option value="AU">Australija</option><option value="CA">Kanada</option><option value="CN">Kina</option>
-</select></div>
+
 <div class="field full"><label for="language" data-i18n="languageLabel">Jezik</label>
 <select id="language"><option value="sr">Srpski</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pt">Português</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="hr">Hrvatski</option><option value="bs">Bosanski</option><option value="cnr">Crnogorski</option><option value="sl">Slovenščina</option><option value="mk">Македонски</option><option value="zh">简体中文</option></select></div>
 <div class="field"><label for="owner" data-i18n="owner">Ime i prezime vlasnika</label><input id="owner" autocomplete="name" required maxlength="100"></div>
@@ -287,7 +286,6 @@ function countryChanged(){
  const selected=$('country').value||'RS';
  const cfg=countryConfig[selected]||{lang:'en',currency:'EUR'};
  localStorage.setItem('myAppointmentSelectedCountry',selected);
- if($('globalCountry'))$('globalCountry').value=selected;
  if($('currency'))$('currency').value=cfg.currency;
  language=cfg.lang;
  localStorage.setItem('myAppointmentSelectedLanguage',language);
@@ -297,8 +295,6 @@ function countryChanged(){
  if(!$('customerPanel').classList.contains('hidden'))translateBookingUI();
 }
 $('country').addEventListener('change',countryChanged);
-$('globalCountry').innerHTML=$('country').innerHTML;
-$('globalCountry').addEventListener('change',()=>{$('country').value=$('globalCountry').value;countryChanged();});
 function setManualLanguage(next){
  language=next;
  localStorage.setItem('myAppointmentSelectedLanguage',language);
@@ -800,8 +796,6 @@ for(let day=0;day<7;day++)$('closed-'+day).addEventListener('change',e=>{$('open
 
 const savedCountry=localStorage.getItem('myAppointmentSelectedCountry');
 if(savedCountry&&countryConfig[savedCountry])$('country').value=savedCountry;
-$('globalCountry').innerHTML=$('country').innerHTML;
-$('globalCountry').value=$('country').value;
 const savedLanguage=localStorage.getItem('myAppointmentSelectedLanguage');
 const initialCountry=countryConfig[$('country').value]||countryConfig.RS;
 language=(savedLanguage&&translations[savedLanguage])?savedLanguage:initialCountry.lang;
