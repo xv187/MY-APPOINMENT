@@ -156,6 +156,9 @@ footer{text-align:center;color:#818b96;font-size:12px;padding:0 15px 25px}
 </section>
 
 <section class="card hidden" id="customerPanel">
+ <div class="field"><label for="bookingCountry" data-i18n="country">Država</label><select id="bookingCountry" class="home-language" aria-label="Country / Država" autocomplete="country">
+<option value="RS" selected>Srbija</option><option value="DE">Nemačka</option><option value="FR">Francuska</option><option value="IT">Italija</option><option value="ES">Španija</option><option value="GB">Ujedinjeno Kraljevstvo</option><option value="US">Sjedinjene Američke Države</option><option value="AT">Austrija</option><option value="CH">Švajcarska</option><option value="HR">Hrvatska</option><option value="BA">Bosna i Hercegovina</option><option value="ME">Crna Gora</option><option value="SI">Slovenija</option><option value="MK">Severna Makedonija</option><option value="NL">Holandija</option><option value="BE">Belgija</option><option value="PT">Portugal</option><option value="GR">Grčka</option><option value="TR">Turska</option><option value="PL">Poljska</option><option value="CZ">Češka</option><option value="SE">Švedska</option><option value="NO">Norveška</option><option value="DK">Danska</option><option value="AU">Australija</option><option value="CA">Kanada</option><option value="CN">Kina</option>
+</select></div>
  <div class="field"><label for="bookingLanguage">Jezik / Language</label><select id="bookingLanguage"><option value="sr">Srpski</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pt">Português</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="hr">Hrvatski</option><option value="bs">Bosanski</option><option value="cnr">Crnogorski</option><option value="sl">Slovenščina</option><option value="mk">Македонски</option><option value="zh">简体中文</option></select></div><div class="eyebrow" id="bookingEyebrow">ZA MUŠTERIJE</div><h1 id="bookingTitle">Pronađite salon i zakažite termin</h1><p class="intro" id="bookingIntro">Bez registracije i bez imejl adrese. Potrebni su samo ime i telefon.</p>
  <div class="booking-grid">
   <div class="field"><label for="bookSalon" id="bookSalonLabel">Salon</label><select id="bookSalon"><option value="">Izaberite salon</option></select></div>
@@ -274,8 +277,14 @@ function translate(){
  document.querySelectorAll('.service').forEach(updateServiceLabels);
  let countryNames;
  try{countryNames=new Intl.DisplayNames([language],{type:'region'});}catch(e){countryNames=new Intl.DisplayNames(['en'],{type:'region'});}
- document.querySelectorAll('#country option').forEach(option=>{
+ document.querySelectorAll('#country option, #bookingCountry option').forEach(option=>{
    if(option.value) option.textContent=countryNames.of(option.value)||option.textContent;
+ });
+}
+function syncCountrySelectors(selected){
+ const country=selected||localStorage.getItem('myAppointmentSelectedCountry')||$('country')?.value||'RS';
+ ['country','bookingCountry'].forEach(id=>{
+  const el=$(id);if(el&&[...el.options].some(o=>o.value===country))el.value=country;
  });
 }
 function syncLanguageSelectors(){
@@ -283,8 +292,9 @@ function syncLanguageSelectors(){
   const el=$(id);if(el&&[...el.options].some(o=>o.value===language))el.value=language;
  });
 }
-function countryChanged(){
- const selected=$('country').value||'RS';
+function countryChanged(sourceId='country'){
+ const selected=$(sourceId)?.value||'RS';
+ syncCountrySelectors(selected);
  const cfg=countryConfig[selected]||{lang:'en',currency:'EUR'};
  localStorage.setItem('myAppointmentSelectedCountry',selected);
  if($('currency'))$('currency').value=cfg.currency;
@@ -295,7 +305,8 @@ function countryChanged(){
  if(!$('authPanel').classList.contains('hidden'))showAuthPanel();
  if(!$('customerPanel').classList.contains('hidden'))translateBookingUI();
 }
-$('country').addEventListener('change',countryChanged);
+$('country').addEventListener('change',()=>countryChanged('country'));
+$('bookingCountry').addEventListener('change',()=>countryChanged('bookingCountry'));
 function setManualLanguage(next){
  language=next;
  localStorage.setItem('myAppointmentSelectedLanguage',language);
@@ -797,6 +808,7 @@ for(let day=0;day<7;day++)$('closed-'+day).addEventListener('change',e=>{$('open
 
 const savedCountry=localStorage.getItem('myAppointmentSelectedCountry');
 if(savedCountry&&countryConfig[savedCountry])$('country').value=savedCountry;
+syncCountrySelectors(savedCountry||$('country').value);
 const initialCountry=countryConfig[$('country').value]||countryConfig.RS;
 // On startup, the selected country is the source of truth for the default language and currency.
 // A manual language choice can still be made afterwards using the language selectors.
