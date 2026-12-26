@@ -156,7 +156,7 @@ footer{text-align:center;color:#818b96;font-size:12px;padding:0 15px 25px}
 </section>
 
 <section class="card hidden" id="customerPanel">
- <div class="field"><label for="bookingCountry" data-i18n="country">Država</label><select id="bookingCountry" class="home-language" aria-label="Country / Država" autocomplete="country">
+ <div class="field"><label for="bookingCountry" data-i18n="country">Država</label><select id="bookingCountry" class="home-language" aria-label="Country / Država" autocomplete="country" disabled>
 <option value="RS" selected>Srbija</option><option value="DE">Nemačka</option><option value="FR">Francuska</option><option value="IT">Italija</option><option value="ES">Španija</option><option value="GB">Ujedinjeno Kraljevstvo</option><option value="US">Sjedinjene Američke Države</option><option value="AT">Austrija</option><option value="CH">Švajcarska</option><option value="HR">Hrvatska</option><option value="BA">Bosna i Hercegovina</option><option value="ME">Crna Gora</option><option value="SI">Slovenija</option><option value="MK">Severna Makedonija</option><option value="NL">Holandija</option><option value="BE">Belgija</option><option value="PT">Portugal</option><option value="GR">Grčka</option><option value="TR">Turska</option><option value="PL">Poljska</option><option value="CZ">Češka</option><option value="SE">Švedska</option><option value="NO">Norveška</option><option value="DK">Danska</option><option value="AU">Australija</option><option value="CA">Kanada</option><option value="CN">Kina</option>
 </select></div>
  <div class="field"><label for="bookingLanguage">Jezik / Language</label><select id="bookingLanguage"><option value="sr">Srpski</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pt">Português</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="hr">Hrvatski</option><option value="bs">Bosanski</option><option value="cnr">Crnogorski</option><option value="sl">Slovenščina</option><option value="mk">Македонски</option><option value="zh">简体中文</option></select></div><div class="eyebrow" id="bookingEyebrow">ZA MUŠTERIJE</div><h1 id="bookingTitle">Pronađite salon i zakažite termin</h1><p class="intro" id="bookingIntro">Bez registracije i bez imejl adrese. Potrebni su samo ime i telefon.</p>
@@ -306,7 +306,6 @@ function countryChanged(sourceId='country'){
  if(!$('customerPanel').classList.contains('hidden'))translateBookingUI();
 }
 $('country').addEventListener('change',()=>countryChanged('country'));
-$('bookingCountry').addEventListener('change',()=>countryChanged('bookingCountry'));
 function setManualLanguage(next){
  language=next;
  localStorage.setItem('myAppointmentSelectedLanguage',language);
