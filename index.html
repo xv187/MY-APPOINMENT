@@ -308,6 +308,9 @@ function translate(){
  const h=homeText[language]||homeText.en;
  const homeMap={homeIntro:'intro',homeTagline:'tagline',homePromiseTitle:'promise',homePromiseCopy:'copy',homeBenefit1Title:'b1',homeBenefit1Copy:'c1',homeBenefit2Title:'b2',homeBenefit2Copy:'c2',homeBenefit3Title:'b3',homeBenefit3Copy:'c3',homeAudience:'audience',homeBook:'book',homeOwner:'owner'};
  Object.entries(homeMap).forEach(([id,key])=>{if($(id))$(id).textContent=h[key]||homeText.en[key]});
+ // Translate the header navigation with the same selected language as the landing-page buttons.
+ const navText=(bookingText[language]||bookingText.en);
+ [['navBook','navBook'],['navOwner','navOwner'],['navLogin','navLogin']].forEach(([id,key])=>{if($(id)&&navText[key])$(id).textContent=navText[key]});
  if($('homeLanguage'))$('homeLanguage').value=language;
 
  if(typeof translateBookingUI==='function'&&$('bookingLanguage')) translateBookingUI();
