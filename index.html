@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#c6a15b">
+<meta name="theme-color" content="#8b949e">
 <title>MY APPOINTMENT — Beauty Salon Booking</title>
 <style>
-:root{--gold:#b58b3b;--gold-dark:#8c6828;--cream:#fffdf8;--ink:#302b23;--muted:#756f64;--line:#e9dfcc;--soft:#f8f2e6}
+:root{--gold:#929ba5;--gold-dark:#56616d;--cream:#f7f8fa;--ink:#252a30;--muted:#68727d;--line:#dce1e6;--soft:#eef1f4}
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 header{max-width:1120px;margin:auto;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -15,13 +15,13 @@ main{max-width:780px;margin:24px auto;padding:0 18px 50px}
 .eyebrow{text-align:center;color:var(--gold-dark);font-size:12px;font-weight:700;letter-spacing:.18em}
 h1{text-align:center;font:500 clamp(30px,6vw,46px)/1.15 Georgia,serif;color:var(--gold-dark);margin:10px 0}
 .intro{text-align:center;color:var(--muted);max-width:580px;margin:0 auto 25px}
-.card{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 12px 35px #39294a0a}
+.card{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 12px 35px #303a440a}
 h2{font-size:19px;color:var(--gold-dark);margin:0 0 5px}.hint{color:var(--muted);font-size:13px;margin:0 0 18px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
 .field label{font-size:13px;font-weight:650;color:var(--gold-dark)}
 select,input{font:inherit;border:1px solid var(--line);border-radius:10px;padding:11px;background:white;color:var(--ink);width:100%;min-height:46px}
-select:focus,input:focus,button:focus-visible{outline:2px solid #d9bf89;outline-offset:2px}select:disabled{opacity:1;background:#f8f2e6;color:var(--ink);cursor:not-allowed}
+select:focus,input:focus,button:focus-visible{outline:2px solid #aeb8c2;outline-offset:2px}select:disabled{opacity:1;background:#eef1f4;color:var(--ink);cursor:not-allowed}
 .full{grid-column:1/-1}
 .btn{border:0;border-radius:11px;padding:13px 18px;font-weight:700;cursor:pointer}
 .primary{background:var(--gold);color:white}.primary:hover{background:var(--gold-dark)}
@@ -29,13 +29,13 @@ select:focus,input:focus,button:focus-visible{outline:2px solid #d9bf89;outline-
 .actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
 .actions .primary{margin-left:auto}
 .step{display:flex;gap:7px;justify-content:center;margin:18px 0 24px}
-.dot{width:9px;height:9px;border-radius:50%;background:#e6dfd5}.dot.active{background:var(--gold)}
-.service{border:1px solid var(--line);border-radius:13px;padding:13px;margin:12px 0;background:#fffdfa}
+.dot{width:9px;height:9px;border-radius:50%;background:#e1e5e9}.dot.active{background:var(--gold)}
+.service{border:1px solid var(--line);border-radius:13px;padding:13px;margin:12px 0;background:#fbfcfd}
 .service-grid{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;align-items:end}
 .service label{display:block;font-size:11px;color:var(--muted);margin:0 0 4px}
 .remove{background:#f8eeee;color:#8a3c3c;border:0;border-radius:9px;padding:10px;cursor:pointer}
 .notice{display:none;margin-top:15px;padding:12px;border-radius:10px;background:var(--soft);color:var(--gold-dark);font-size:13px}
-.notice.show{display:block}.summary{background:#fffaf0;border:1px solid #eee1c7;border-radius:12px;padding:15px;margin-top:15px}
+.notice.show{display:block}.summary{background:#f4f6f8;border:1px solid #dce2e8;border-radius:12px;padding:15px;margin-top:15px}
 .hidden{display:none!important}
 .topnav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.home-language{width:auto;min-width:132px;min-height:42px;padding:8px 10px;font-size:13px}.topnav .btn{padding:9px 12px;font-size:13px}
 .hours-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
@@ -43,12 +43,12 @@ select:focus,input:focus,button:focus-visible{outline:2px solid #d9bf89;outline-
 .hour-row input[type=time]{min-height:36px;padding:5px;font-size:12px;width:100px}.hour-row input[type=checkbox]{width:auto;min-height:0}
 .booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.slot-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.slot{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;color:var(--gold-dark);cursor:pointer}.slot.selected{background:var(--gold);color:white}.result-row{padding:12px 0;border-bottom:1px solid var(--line)}
 @media(max-width:600px){.topnav{width:100%}.topnav .btn{flex:1}.hours-grid,.booking-grid{grid-template-columns:1fr}.hour-row{grid-template-columns:1fr auto auto}.hour-row input[type=time]{width:90px}}
-footer{text-align:center;color:#99919c;font-size:12px;padding:0 15px 25px}
+footer{text-align:center;color:#818b96;font-size:12px;padding:0 15px 25px}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.service-grid{grid-template-columns:1fr 1fr}.service-grid .wide{grid-column:1/-1}.card{padding:18px}.actions .btn{flex:1}}
 
 /* Landing page */
 .home-hero{max-width:780px;margin:34px auto 28px;padding:0 18px;text-align:center}
-.home-panel{background:linear-gradient(145deg,#fffefa 0%,#f8f1e4 100%);border:1px solid #e6d7b8;border-radius:24px;padding:clamp(24px,5vw,44px);box-shadow:0 16px 42px rgba(80,58,20,.08)}
+.home-panel{background:linear-gradient(145deg,#fcfdfe 0%,#edf0f3 100%);border:1px solid #d4dbe2;border-radius:24px;padding:clamp(24px,5vw,44px);box-shadow:0 16px 42px rgba(48,58,68,.09)}
 .home-mark{width:76px;height:76px;margin:0 auto 16px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold-dark);font:52px/1 Georgia,serif;position:relative}
 .home-mark:after{content:"";position:absolute;width:88px;height:22px;border-top:2px solid var(--gold);border-radius:50%;transform:rotate(-28deg)}
 .home-kicker{color:var(--gold-dark);font-size:11px;font-weight:750;letter-spacing:.22em;text-transform:uppercase}
