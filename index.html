@@ -62,7 +62,7 @@ footer{text-align:center;color:#818b96;font-size:12px;padding:0 15px 25px}
 </style>
 </head>
 <body>
-<header><div class="brand">✦ MY APPOINTMENT<small>BEAUTY SALON BOOKING</small></div><nav class="topnav"><select class="home-language" id="homeLanguage" aria-label="Language"><option value="sr">Srpski</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pt">Português</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="hr">Hrvatski</option><option value="bs">Bosanski</option><option value="cnr">Crnogorski</option><option value="sl">Slovenščina</option><option value="mk">Македонски</option><option value="zh">简体中文</option></select><button class="btn secondary" id="navBook" type="button">Zakaži termin</button><button class="btn secondary" id="navOwner" type="button">Registracija salona</button><button class="btn secondary" id="navLogin" type="button">Prijava vlasnika</button></nav></header>
+<header><div class="brand">✦ MY APPOINTMENT<small>BEAUTY SALON BOOKING</small></div><nav class="topnav"><select class="home-language" id="globalCountry" aria-label="Country / Država"></select><select class="home-language" id="homeLanguage" aria-label="Language"><option value="sr">Srpski</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pt">Português</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="hr">Hrvatski</option><option value="bs">Bosanski</option><option value="cnr">Crnogorski</option><option value="sl">Slovenščina</option><option value="mk">Македонски</option><option value="zh">简体中文</option></select><button class="btn secondary" id="navBook" type="button">Zakaži termin</button><button class="btn secondary" id="navOwner" type="button">Registracija salona</button><button class="btn secondary" id="navLogin" type="button">Prijava vlasnika</button></nav></header>
 <main>
 <section class="home-hero" id="homePanel">
   <div class="home-panel">
@@ -278,25 +278,38 @@ function translate(){
    if(option.value) option.textContent=countryNames.of(option.value)||option.textContent;
  });
 }
+function syncLanguageSelectors(){
+ ['homeLanguage','language','bookingLanguage','authLanguage'].forEach(id=>{
+  const el=$(id);if(el&&[...el.options].some(o=>o.value===language))el.value=language;
+ });
+}
 function countryChanged(){
- const cfg=countryConfig[$('country').value]||{lang:'en',currency:'EUR'};
+ const selected=$('country').value||'RS';
+ const cfg=countryConfig[selected]||{lang:'en',currency:'EUR'};
+ localStorage.setItem('myAppointmentSelectedCountry',selected);
+ if($('globalCountry'))$('globalCountry').value=selected;
+ if($('currency'))$('currency').value=cfg.currency;
  language=cfg.lang;
  localStorage.setItem('myAppointmentSelectedLanguage',language);
- $('language').value=language;
- $('currency').value=cfg.currency;
+ syncLanguageSelectors();
  translate();
+ if(!$('authPanel').classList.contains('hidden'))showAuthPanel();
+ if(!$('customerPanel').classList.contains('hidden'))translateBookingUI();
 }
 $('country').addEventListener('change',countryChanged);
-$('language').addEventListener('change',()=>{language=$('language').value;localStorage.setItem('myAppointmentSelectedLanguage',language);translate();if(!$('authPanel').classList.contains('hidden'))showAuthPanel();});
-$('authLanguage').addEventListener('change',()=>{
- language=$('authLanguage').value;
+$('globalCountry').innerHTML=$('country').innerHTML;
+$('globalCountry').addEventListener('change',()=>{$('country').value=$('globalCountry').value;countryChanged();});
+function setManualLanguage(next){
+ language=next;
  localStorage.setItem('myAppointmentSelectedLanguage',language);
- $('language').value=language;
- const currentMessage=$('authMessage').classList.contains('hidden')?null:$('authMessage').textContent;
+ syncLanguageSelectors();
  translate();
- showAuthPanel(currentMessage);
-});
-$('homeLanguage').addEventListener('change',()=>{language=$('homeLanguage').value;localStorage.setItem('myAppointmentSelectedLanguage',language);$('language').value=language;translate();});
+ if(!$('authPanel').classList.contains('hidden'))showAuthPanel();
+ if(!$('customerPanel').classList.contains('hidden'))translateBookingUI();
+}
+$('language').addEventListener('change',()=>setManualLanguage($('language').value));
+$('authLanguage').addEventListener('change',()=>setManualLanguage($('authLanguage').value));
+$('homeLanguage').addEventListener('change',()=>setManualLanguage($('homeLanguage').value));
 // The selected country sets a default currency; the owner can change it when needed.
 function show(n){$('registrationIntro').classList.remove('hidden');[1,2,3].forEach(i=>{$('step'+i).classList.toggle('hidden',i!==n);$('d'+i).classList.toggle('active',i<=n)});window.scrollTo({top:0,behavior:'smooth'})}
 $('to2').onclick=()=>{const email=$('email').value.trim();if(!$('owner').value.trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||$('password').value.length<8){alert(tr('required'));return}show(2)};
@@ -649,7 +662,7 @@ function ui(key){const t=bookingText[language]||bookingText.en;return t[key]??bo
 const ownerUiText={sr:{signedIn:'Prijavljeni ste kao',owner:'vlasnik',loadError:'Ne mogu da učitam salone:',noSalon:'Za ovaj nalog još nije registrovan salon.',appointmentsError:'Greška pri učitavanju rezervacija:',noAppointments:'Još nema rezervacija.',customer:'Mušterija',service:'Usluga'},en:{signedIn:'Signed in as',owner:'owner',loadError:'Could not load salons:',noSalon:'No salon has been registered for this account yet.',appointmentsError:'Could not load appointments:',noAppointments:'There are no appointments yet.',customer:'Customer',service:'Service'},de:{signedIn:'Angemeldet als',owner:'Inhaber',loadError:'Salons konnten nicht geladen werden:',noSalon:'Für dieses Konto wurde noch kein Salon registriert.',appointmentsError:'Termine konnten nicht geladen werden:',noAppointments:'Es gibt noch keine Termine.',customer:'Kunde',service:'Dienstleistung'}};
 function ownerUi(key){return ownerUiText[language]?.[key]??ownerUiText.en[key]??key}
 function translateBookingUI(){const t=bookingText[language]||bookingText.en;const map={bookingEyebrow:'eyebrow',bookingTitle:'title',bookingIntro:'intro',bookSalonLabel:'salon',bookServiceLabel:'service',bookDateLabel:'date',bookTimeLabel:'time',customerNameLabel:'name',customerPhoneLabel:'phone',bookSubmit:'submit',navBook:'navBook',navOwner:'navOwner',navLogin:'navLogin'};Object.entries(map).forEach(([id,key])=>{if($(id))$(id).textContent=t[key]});if($('bookSalon').options.length)$('bookSalon').options[0].textContent=t.chooseSalon;if($('bookService').options.length&&!$('bookService').value)$('bookService').options[0].textContent=t.chooseService;if($('bookTime').options.length&&!$('bookTime').value)$('bookTime').options[0].textContent=t.chooseTime;}
-$('bookingLanguage').addEventListener('change',()=>{language=$('bookingLanguage').value;$('language').value=language;localStorage.setItem('myAppointmentSelectedLanguage',language);translate();translateBookingUI();});
+$('bookingLanguage').addEventListener('change',()=>setManualLanguage($('bookingLanguage').value));
 function hideMainPanels(){['homePanel','registrationIntro','step1','step2','step3','authPanel','customerPanel','ownerDashboard'].forEach(id=>$(id)?.classList.add('hidden'))}
 function openHome(){hideMainPanels();$('homePanel').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
 function openBooking(){hideMainPanels();$('customerPanel').classList.remove('hidden');$('bookingLanguage').value=translations[language]?language:'en';translateBookingUI();loadPublicSalons();window.scrollTo({top:0,behavior:'smooth'})}
@@ -785,10 +798,17 @@ $('refreshOwner').onclick=async()=>{const {data:{user}}=await db.auth.getUser();
 $('ownerLogout').onclick=async()=>{await db.auth.signOut();hideMainPanels();openBooking()};
 for(let day=0;day<7;day++)$('closed-'+day).addEventListener('change',e=>{$('open-'+day).disabled=e.target.checked;$('close-'+day).disabled=e.target.checked});
 
+const savedCountry=localStorage.getItem('myAppointmentSelectedCountry');
+if(savedCountry&&countryConfig[savedCountry])$('country').value=savedCountry;
+$('globalCountry').innerHTML=$('country').innerHTML;
+$('globalCountry').value=$('country').value;
 const savedLanguage=localStorage.getItem('myAppointmentSelectedLanguage');
-if(savedLanguage&&translations[savedLanguage]){language=savedLanguage;$('language').value=savedLanguage;}
-countryChanged();
-if(savedLanguage&&translations[savedLanguage]){language=savedLanguage;$('language').value=savedLanguage;translate();}
+const initialCountry=countryConfig[$('country').value]||countryConfig.RS;
+language=(savedLanguage&&translations[savedLanguage])?savedLanguage:initialCountry.lang;
+$('language').value=language;
+$('currency').value=initialCountry.currency;
+syncLanguageSelectors();
+translate();
 addService();
 </script>
 </body>
