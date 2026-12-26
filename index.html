@@ -144,6 +144,7 @@ footer{text-align:center;color:#818b96;font-size:12px;padding:0 15px 25px}
 </section>
 
 <section class="card hidden" id="authPanel">
+  <div class="field"><label for="authCountry">Država / Country</label><select id="authCountry" aria-label="Country / Država" disabled></select></div>
   <div class="field"><label for="authLanguage">Jezik / Language</label><select id="authLanguage" aria-label="Jezik / Language"></select></div>
   <h2 id="authTitle">Potvrdite imejl adresu</h2>
   <p class="hint" id="authMessage">Proverite imejl, potvrdite nalog, a zatim se prijavite da završite registraciju salona.</p>
@@ -277,18 +278,18 @@ function translate(){
  document.querySelectorAll('.service').forEach(updateServiceLabels);
  let countryNames;
  try{countryNames=new Intl.DisplayNames([language],{type:'region'});}catch(e){countryNames=new Intl.DisplayNames(['en'],{type:'region'});}
- document.querySelectorAll('#country option, #bookingCountry option').forEach(option=>{
+ document.querySelectorAll('#country option, #bookingCountry option, #authCountry option').forEach(option=>{
    if(option.value) option.textContent=countryNames.of(option.value)||option.textContent;
  });
 }
-function syncCountrySelectors(selected,ids=['country','bookingCountry']){
+function syncCountrySelectors(selected,ids=['country','bookingCountry','authCountry']){
  const country=selected||localStorage.getItem('myAppointmentSelectedCountry')||'RS';
  ids.forEach(id=>{const el=$(id);if(el&&[...el.options].some(o=>o.value===country))el.value=country;});
 }
 function applyCountryDefaults(selected,context='owner'){
  const country=countryConfig[selected]?selected:'RS',cfg=countryConfig[country];
  if(context==='owner'){
-  $('country').value=country;localStorage.setItem('myAppointmentOwnerCountry',country);localStorage.setItem('myAppointmentSelectedCountry',country);
+  $('country').value=country;if($('authCountry'))$('authCountry').value=country;localStorage.setItem('myAppointmentOwnerCountry',country);localStorage.setItem('myAppointmentSelectedCountry',country);
   if($('currency'))$('currency').value=cfg.currency;
  }else{$('bookingCountry').value=country;localStorage.setItem('myAppointmentCustomerCountry',country);}
  language=cfg.lang;localStorage.setItem('myAppointmentSelectedLanguage',language);syncLanguageSelectors();translate();
@@ -301,7 +302,7 @@ function restoreOwnerCountry(email){
  if(!draft&&!normalized){const latest=normalizedEmail(localStorage.getItem(PENDING_LATEST_KEY));if(latest)try{draft=JSON.parse(localStorage.getItem(pendingKey(latest))||'null')}catch(e){}}
  const country=draft?.country||localStorage.getItem('myAppointmentOwnerCountry')||localStorage.getItem('myAppointmentSelectedCountry')||'RS';
  if(countryConfig[country]){
-  $('country').value=country;localStorage.setItem('myAppointmentOwnerCountry',country);
+  $('country').value=country;if($('authCountry'))$('authCountry').value=country;localStorage.setItem('myAppointmentOwnerCountry',country);
   if($('currency'))$('currency').value=draft?.currency||countryConfig[country].currency;
   language=draft?.language&&translations[draft.language]?draft.language:countryConfig[country].lang;
   localStorage.setItem('myAppointmentSelectedLanguage',language);syncLanguageSelectors();translate();
@@ -422,6 +423,7 @@ function showAuthPanel(message){
   if(typeof hideMainPanels==='function') hideMainPanels();
   [1,2,3].forEach(i=>$('step'+i).classList.add('hidden'));
   $('authPanel').classList.remove('hidden');
+  if($('authCountry')){$('authCountry').innerHTML=$('country').innerHTML;$('authCountry').value=$('country').value;}
   if($('authLanguage')){$('authLanguage').innerHTML=$('language').innerHTML;$('authLanguage').value=language;}
   $('authTitle').textContent=authText('title');
   $('authMessage').textContent=message===null?'':(message||authText('message'));
