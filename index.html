@@ -838,9 +838,9 @@ const savedCountry=localStorage.getItem('myAppointmentOwnerCountry')||localStora
 if(savedCountry&&countryConfig[savedCountry])$('country').value=savedCountry;
 syncCountrySelectors(localStorage.getItem('myAppointmentCustomerCountry')||savedCountry||'RS',['bookingCountry']);
 const initialCountry=countryConfig[$('country').value]||countryConfig.RS;
-// On startup, the selected country is the source of truth for the default language and currency.
-// A manual language choice can still be made afterwards using the language selectors.
-language=initialCountry.lang;
+// Keep the owner's manual language choice between visits; use the country default only on first visit.
+const savedOwnerLanguage=localStorage.getItem('myAppointmentOwnerLanguage')||localStorage.getItem('myAppointmentSelectedLanguage');
+language=(savedOwnerLanguage&&translations[savedOwnerLanguage])?savedOwnerLanguage:initialCountry.lang;
 localStorage.setItem('myAppointmentSelectedLanguage',language);
 $('language').value=language;
 $('currency').value=initialCountry.currency;
