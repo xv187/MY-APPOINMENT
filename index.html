@@ -129,15 +129,15 @@ footer{text-align:center;color:#818b96;font-size:12px;padding:0 15px 25px}
 <section class="card hidden" id="step3">
 <h2 data-i18n="services">Dodajte usluge</h2><p class="hint" data-i18n="servicesHint">Unesite usluge koje nudite, njihove cene i trajanje. Kasnije ih možete menjati.</p>
 <div id="serviceList"></div><button class="btn secondary" id="addService" data-i18n="addService">＋ Dodaj još jednu uslugu</button>
-<h2 style="margin-top:24px">Radno vreme salona</h2><p class="hint">Podesite radno vreme za svaki dan. Predlog je 09:00–17:00; slobodno promenite.</p>
+<h2 id="hoursTitle" style="margin-top:24px">Radno vreme salona</h2><p class="hint" id="hoursHint">Podesite radno vreme za svaki dan. Predlog je 09:00–17:00; slobodno promenite.</p>
 <div class="hours-grid" id="hoursGrid">
-<div class="hour-row"><b>Nedelja</b><label><input type="checkbox" id="closed-0" checked> Zatvoreno</label><input type="time" id="open-0" value="09:00" disabled><input type="time" id="close-0" value="17:00" disabled></div>
-<div class="hour-row"><b>Ponedeljak</b><label><input type="checkbox" id="closed-1"> Zatvoreno</label><input type="time" id="open-1" value="09:00"><input type="time" id="close-1" value="17:00"></div>
-<div class="hour-row"><b>Utorak</b><label><input type="checkbox" id="closed-2"> Zatvoreno</label><input type="time" id="open-2" value="09:00"><input type="time" id="close-2" value="17:00"></div>
-<div class="hour-row"><b>Sreda</b><label><input type="checkbox" id="closed-3"> Zatvoreno</label><input type="time" id="open-3" value="09:00"><input type="time" id="close-3" value="17:00"></div>
-<div class="hour-row"><b>Četvrtak</b><label><input type="checkbox" id="closed-4"> Zatvoreno</label><input type="time" id="open-4" value="09:00"><input type="time" id="close-4" value="17:00"></div>
-<div class="hour-row"><b>Petak</b><label><input type="checkbox" id="closed-5"> Zatvoreno</label><input type="time" id="open-5" value="09:00"><input type="time" id="close-5" value="17:00"></div>
-<div class="hour-row"><b>Subota</b><label><input type="checkbox" id="closed-6"> Zatvoreno</label><input type="time" id="open-6" value="09:00"><input type="time" id="close-6" value="14:00"></div>
+<div class="hour-row"><b>Nedelja</b><label><input type="checkbox" id="closed-0" checked><span class="closed-text">Zatvoreno</span></label><input type="time" id="open-0" value="09:00" disabled><input type="time" id="close-0" value="17:00" disabled></div>
+<div class="hour-row"><b>Ponedeljak</b><label><input type="checkbox" id="closed-1"><span class="closed-text">Zatvoreno</span></label><input type="time" id="open-1" value="09:00"><input type="time" id="close-1" value="17:00"></div>
+<div class="hour-row"><b>Utorak</b><label><input type="checkbox" id="closed-2"><span class="closed-text">Zatvoreno</span></label><input type="time" id="open-2" value="09:00"><input type="time" id="close-2" value="17:00"></div>
+<div class="hour-row"><b>Sreda</b><label><input type="checkbox" id="closed-3"><span class="closed-text">Zatvoreno</span></label><input type="time" id="open-3" value="09:00"><input type="time" id="close-3" value="17:00"></div>
+<div class="hour-row"><b>Četvrtak</b><label><input type="checkbox" id="closed-4"><span class="closed-text">Zatvoreno</span></label><input type="time" id="open-4" value="09:00"><input type="time" id="close-4" value="17:00"></div>
+<div class="hour-row"><b>Petak</b><label><input type="checkbox" id="closed-5"><span class="closed-text">Zatvoreno</span></label><input type="time" id="open-5" value="09:00"><input type="time" id="close-5" value="17:00"></div>
+<div class="hour-row"><b>Subota</b><label><input type="checkbox" id="closed-6"><span class="closed-text">Zatvoreno</span></label><input type="time" id="open-6" value="09:00"><input type="time" id="close-6" value="14:00"></div>
 </div>
 <div class="actions"><button class="btn secondary" id="back2" data-i18n="back">← Nazad</button><button class="btn primary" id="save" data-i18n="save">Sačuvaj podatke</button></div>
 <div class="notice" id="notice" role="status" aria-live="polite"></div><div class="summary hidden" id="summary"></div>
@@ -237,7 +237,7 @@ zh:{intro:'查找美容沙龙，或轻松管理您的预约。顾客无需注册
 const countryConfig={
 RS:{lang:'sr',currency:'RSD'},DE:{lang:'de',currency:'EUR'},FR:{lang:'fr',currency:'EUR'},IT:{lang:'it',currency:'EUR'},ES:{lang:'es',currency:'EUR'},GB:{lang:'en',currency:'GBP'},US:{lang:'en',currency:'USD'},AT:{lang:'de',currency:'EUR'},CH:{lang:'de',currency:'CHF'},HR:{lang:'hr',currency:'EUR'},BA:{lang:'bs',currency:'BAM'},ME:{lang:'cnr',currency:'EUR'},SI:{lang:'sl',currency:'EUR'},MK:{lang:'mk',currency:'MKD'},NL:{lang:'nl',currency:'EUR'},BE:{lang:'nl',currency:'EUR'},PT:{lang:'pt',currency:'EUR'},GR:{lang:'el',currency:'EUR'},TR:{lang:'tr',currency:'TRY'},PL:{lang:'pl',currency:'PLN'},CZ:{lang:'cs',currency:'CZK'},SE:{lang:'sv',currency:'SEK'},NO:{lang:'no',currency:'NOK'},DK:{lang:'da',currency:'DKK'},AU:{lang:'en',currency:'AUD'},CA:{lang:'en',currency:'CAD'},CN:{lang:'zh',currency:'CNY'}
 };
-let language=(localStorage.getItem('myAppointmentSelectedLanguage')||'sr'),serviceCount=0;
+let language=(localStorage.getItem('myAppointmentOwnerLanguage')||localStorage.getItem('myAppointmentSelectedLanguage')||'sr'),customerLanguage=(localStorage.getItem('myAppointmentCustomerLanguage')||'en'),serviceCount=0;
 if(!['sr','en','de','fr','es','it','nl','pt','el','tr','pl','cs','sv','no','da','hr','bs','cnr','sl','mk','zh'].includes(language)) language='sr';
 const $=id=>document.getElementById(id);
 const MAX_SERVICES=30;
@@ -252,6 +252,8 @@ function pendingKey(email){return PENDING_KEY_PREFIX+encodeURIComponent(normaliz
 function storePending(draft){
   const email=normalizedEmail(draft.email);
   if(!email) throw new Error('Nedostaje imejl adresa za privremeno čuvanje registracije.');
+  if(!draft||!countryConfig[draft.country]) throw new Error('Izaberite važeću državu pre čuvanja registracije.');
+  draft.country=String(draft.country).toUpperCase();
   localStorage.setItem(pendingKey(email),JSON.stringify(draft));
   localStorage.setItem(PENDING_LATEST_KEY,email);
 }
@@ -263,21 +265,59 @@ function removePending(email){
   }
 }
 function tr(key){return translations[language]?.[key]||translations.en[key]||translations.sr[key]||key}
+const hoursLanguageText={
+sr:{title:'Radno vreme salona',hint:'Podesite radno vreme za svaki dan. Predlog je 09:00–17:00; slobodno promenite.',closed:'Zatvoreno'},
+en:{title:'Salon opening hours',hint:'Set opening hours for each day. Suggested hours: 09:00–17:00; you can change them.',closed:'Closed'},
+de:{title:'Öffnungszeiten des Salons',hint:'Legen Sie die Öffnungszeiten für jeden Tag fest. Vorschlag: 09:00–17:00; Sie können sie ändern.',closed:'Geschlossen'},
+fr:{title:'Horaires du salon',hint:'Définissez les horaires pour chaque jour. Suggestion : 09:00–17:00 ; vous pouvez les modifier.',closed:'Fermé'},
+es:{title:'Horario del salón',hint:'Configure el horario de cada día. Sugerencia: 09:00–17:00; puede cambiarlo.',closed:'Cerrado'},
+it:{title:'Orari del salone',hint:'Imposta gli orari per ogni giorno. Suggerimento: 09:00–17:00; puoi modificarli.',closed:'Chiuso'},
+nl:{title:'Openingstijden van de salon',hint:'Stel de openingstijden per dag in. Suggestie: 09:00–17:00; u kunt deze wijzigen.',closed:'Gesloten'},
+pt:{title:'Horário do salão',hint:'Defina o horário de cada dia. Sugestão: 09:00–17:00; pode alterá-lo.',closed:'Fechado'},
+el:{title:'Ωράριο σαλονιού',hint:'Ορίστε το ωράριο για κάθε ημέρα. Πρόταση: 09:00–17:00· μπορείτε να το αλλάξετε.',closed:'Κλειστά'},
+tr:{title:'Salon çalışma saatleri',hint:'Her günün çalışma saatlerini ayarlayın. Öneri: 09:00–17:00; değiştirebilirsiniz.',closed:'Kapalı'},
+pl:{title:'Godziny otwarcia salonu',hint:'Ustaw godziny otwarcia na każdy dzień. Propozycja: 09:00–17:00; możesz je zmienić.',closed:'Zamknięte'},
+cs:{title:'Otevírací doba salonu',hint:'Nastavte otevírací dobu pro každý den. Návrh: 09:00–17:00; můžete ji změnit.',closed:'Zavřeno'},
+sv:{title:'Salongens öppettider',hint:'Ange öppettider för varje dag. Förslag: 09:00–17:00; du kan ändra dem.',closed:'Stängt'},
+no:{title:'Salongens åpningstider',hint:'Angi åpningstidene for hver dag. Forslag: 09:00–17:00; du kan endre dem.',closed:'Stengt'},
+da:{title:'Salonens åbningstider',hint:'Indstil åbningstider for hver dag. Forslag: 09:00–17:00; du kan ændre dem.',closed:'Lukket'},
+hr:{title:'Radno vrijeme salona',hint:'Podesite radno vrijeme za svaki dan. Prijedlog je 09:00–17:00; slobodno promijenite.',closed:'Zatvoreno'},
+bs:{title:'Radno vrijeme salona',hint:'Podesite radno vrijeme za svaki dan. Prijedlog je 09:00–17:00; slobodno promijenite.',closed:'Zatvoreno'},
+cnr:{title:'Radno vrijeme salona',hint:'Podesite radno vrijeme za svaki dan. Predlog je 09:00–17:00; slobodno promijenite.',closed:'Zatvoreno'},
+sl:{title:'Delovni čas salona',hint:'Nastavite delovni čas za vsak dan. Predlog: 09:00–17:00; lahko ga spremenite.',closed:'Zaprto'},
+mk:{title:'Работно време на салонот',hint:'Поставете работно време за секој ден. Предлог: 09:00–17:00; можете да го промените.',closed:'Затворено'},
+zh:{title:'美容院营业时间',hint:'设置每一天的营业时间。建议时间为 09:00–17:00，您可以自行修改。',closed:'休息'}
+};
+const hourLocales={sr:'sr-RS',en:'en-GB',de:'de-DE',fr:'fr-FR',es:'es-ES',it:'it-IT',nl:'nl-NL',pt:'pt-PT',el:'el-GR',tr:'tr-TR',pl:'pl-PL',cs:'cs-CZ',sv:'sv-SE',no:'nb-NO',da:'da-DK',hr:'hr-HR',bs:'bs-BA',cnr:'sr-ME',sl:'sl-SI',mk:'mk-MK',zh:'zh-CN'};
+function translateWorkingHours(){
+ const t=hoursLanguageText[language]||hoursLanguageText.en;
+ if($('hoursTitle'))$('hoursTitle').textContent=t.title;
+ if($('hoursHint'))$('hoursHint').textContent=t.hint;
+ const locale=hourLocales[language]||'en-GB';
+ for(let day=0;day<7;day++){
+  const date=new Date(Date.UTC(2024,0,7+day));
+  const label=document.querySelector('#hoursGrid .hour-row:nth-child('+(day+1)+') b');
+  if(label)label.textContent=new Intl.DateTimeFormat(locale,{weekday:'long',timeZone:'UTC'}).format(date);
+  const closed=document.querySelector('#closed-'+day+' + span');
+  if(closed)closed.textContent=t.closed;
+ }
+}
 function translate(){
  document.documentElement.lang=language==='zh'?'zh-CN':language;
+ translateWorkingHours();
  const h=homeText[language]||homeText.en;
  const homeMap={homeIntro:'intro',homeTagline:'tagline',homePromiseTitle:'promise',homePromiseCopy:'copy',homeBenefit1Title:'b1',homeBenefit1Copy:'c1',homeBenefit2Title:'b2',homeBenefit2Copy:'c2',homeBenefit3Title:'b3',homeBenefit3Copy:'c3',homeAudience:'audience',homeBook:'book',homeOwner:'owner'};
  Object.entries(homeMap).forEach(([id,key])=>{if($(id))$(id).textContent=h[key]||homeText.en[key]});
  if($('homeLanguage'))$('homeLanguage').value=language;
 
- if(typeof translateBookingUI==='function'&&$('bookingLanguage')){$('bookingLanguage').value=translations[language]?language:'en';translateBookingUI();}
+ if(typeof translateBookingUI==='function'&&$('bookingLanguage')) translateBookingUI();
  document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;el.textContent=tr(key)});
  if($('loginEmailLabel')) $('loginEmailLabel').textContent=translations[language]?.email||translations.en.email;
  if($('loginPasswordLabel')) $('loginPasswordLabel').textContent=translations[language]?.password||translations.en.password;
  if($('newOwnerRegistration')) $('newOwnerRegistration').textContent=authText('newOwner');
  document.querySelectorAll('.service').forEach(updateServiceLabels);
  let countryNames;
- try{countryNames=new Intl.DisplayNames([language],{type:'region'});}catch(e){countryNames=new Intl.DisplayNames(['en'],{type:'region'});}
+ try{countryNames=new Intl.DisplayNames(['en'],{type:'region'});}catch(e){countryNames=new Intl.DisplayNames(['en'],{type:'region'});}
  document.querySelectorAll('#country option, #bookingCountry option, #authCountry option').forEach(option=>{
    if(option.value) option.textContent=countryNames.of(option.value)||option.textContent;
  });
@@ -291,10 +331,14 @@ function applyCountryDefaults(selected,context='owner'){
  if(context==='owner'){
   $('country').value=country;if($('authCountry'))$('authCountry').value=country;localStorage.setItem('myAppointmentOwnerCountry',country);localStorage.setItem('myAppointmentSelectedCountry',country);
   if($('currency'))$('currency').value=cfg.currency;
- }else{$('bookingCountry').value=country;localStorage.setItem('myAppointmentCustomerCountry',country);}
- language=cfg.lang;localStorage.setItem('myAppointmentSelectedLanguage',language);syncLanguageSelectors();translate();
- if(!$('authPanel').classList.contains('hidden'))showAuthPanel();
- if(!$('customerPanel').classList.contains('hidden'))translateBookingUI();
+  language=cfg.lang;localStorage.setItem('myAppointmentOwnerLanguage',language);localStorage.setItem('myAppointmentSelectedLanguage',language);syncLanguageSelectors();translate();
+  if(!$('authPanel').classList.contains('hidden'))showAuthPanel();
+ }else{
+  $('bookingCountry').value=country;localStorage.setItem('myAppointmentCustomerCountry',country);
+  customerLanguage=cfg.lang;localStorage.setItem('myAppointmentCustomerLanguage',customerLanguage);
+  if($('bookingLanguage'))$('bookingLanguage').value=customerLanguage;
+  translateBookingUI();
+ }
 }
 function restoreOwnerCountry(email){
  const normalized=normalizedEmail(email);let draft=null;
@@ -304,12 +348,13 @@ function restoreOwnerCountry(email){
  if(countryConfig[country]){
   $('country').value=country;if($('authCountry'))$('authCountry').value=country;localStorage.setItem('myAppointmentOwnerCountry',country);
   if($('currency'))$('currency').value=draft?.currency||countryConfig[country].currency;
-  language=draft?.language&&translations[draft.language]?draft.language:countryConfig[country].lang;
-  localStorage.setItem('myAppointmentSelectedLanguage',language);syncLanguageSelectors();translate();
+  language=draft?.language&&translations[draft.language]?draft.language:(localStorage.getItem('myAppointmentOwnerLanguage')||countryConfig[country].lang);
+  if(!translations[language])language=countryConfig[country].lang;
+  localStorage.setItem('myAppointmentOwnerLanguage',language);localStorage.setItem('myAppointmentSelectedLanguage',language);syncLanguageSelectors();translate();
  }
 }
 function syncLanguageSelectors(){
- ['homeLanguage','language','bookingLanguage','authLanguage'].forEach(id=>{
+ ['homeLanguage','language','authLanguage'].forEach(id=>{
   const el=$(id);if(el&&[...el.options].some(o=>o.value===language))el.value=language;
  });
 }
@@ -318,12 +363,16 @@ function customerCountryChanged(){applyCountryDefaults($('bookingCountry').value
 $('country').addEventListener('change',countryChanged);
 $('bookingCountry').addEventListener('change',customerCountryChanged);
 function setManualLanguage(next){
- language=next;
- localStorage.setItem('myAppointmentSelectedLanguage',language);
- syncLanguageSelectors();
- translate();
+ language=translations[next]?next:'en';
+ localStorage.setItem('myAppointmentOwnerLanguage',language);localStorage.setItem('myAppointmentSelectedLanguage',language);
+ syncLanguageSelectors();translate();
  if(!$('authPanel').classList.contains('hidden'))showAuthPanel();
- if(!$('customerPanel').classList.contains('hidden'))translateBookingUI();
+}
+function setManualCustomerLanguage(next){
+ customerLanguage=bookingText[next]?next:'en';
+ localStorage.setItem('myAppointmentCustomerLanguage',customerLanguage);
+ if($('bookingLanguage'))$('bookingLanguage').value=customerLanguage;
+ translateBookingUI();
 }
 $('language').addEventListener('change',()=>setManualLanguage($('language').value));
 $('authLanguage').addEventListener('change',()=>setManualLanguage($('authLanguage').value));
@@ -449,8 +498,10 @@ function collectRegistration(){
     alert(tr('serviceRequired')+authText('durationRule'));
     return null;
   }
+  const selectedCountry=String($('country').value||'').toUpperCase();
+  if(!countryConfig[selectedCountry]){alert('Izaberite važeću državu.');return null;}
   const data={
-    country:$('country').value,language,owner:$('owner').value.trim(),email:$('email').value.trim(),
+    country:selectedCountry,language,owner:$('owner').value.trim(),email:$('email').value.trim(),
     salon:$('salonName').value.trim(),type:$('type').value,city:$('city').value.trim(),
     address:$('address').value.trim(),phone:$('phone').value.trim(),currency:$('currency').value,
     services,hours:[0,1,2,3,4,5,6].map(day=>({day_of_week:day,is_closed:$('closed-'+day).checked,open_time:$('closed-'+day).checked?null:$('open-'+day).value,close_time:$('closed-'+day).checked?null:$('close-'+day).value})),salonId:null,servicesSaved:false,hoursSaved:false
@@ -466,6 +517,8 @@ function collectRegistration(){
 }
 async function saveRegistrationToSupabase(draft,user){
   try{
+    if(!draft||!countryConfig[draft.country]) throw new Error('Registracija nema važeću državu. Vratite se na registraciju i izaberite državu ponovo.');
+    if(!user?.id||normalizedEmail(user.email)!==normalizedEmail(draft.email)) throw new Error('Prijavljeni nalog ne odgovara imejlu sačuvane registracije. Prijavite se imejl adresom koju ste koristili pri registraciji.');
     let salonId=draft.salonId;
     if(!salonId){
       const {data:salon,error}=await db.from('salons').insert({
@@ -679,14 +732,14 @@ sl:{eyebrow:'ZA STRANKE',title:'Poiščite salon in rezervirajte termin',intro:'
 mk:{eyebrow:'ЗА КЛИЕНТИ',title:'Пронајдете салон и закажете термин',intro:'Не е потребна регистрација или е-пошта. Потребни се само име и телефон.',salon:'Салон',service:'Услуга',date:'Датум',time:'Слободен термин',name:'Име и презиме',phone:'Телефонски број',submit:'Потврди резервација',navBook:'Закажи термин',navOwner:'Регистрација на салон',navLogin:'Најава за сопственик',chooseSalon:'Изберете салон',chooseService:'Изберете услуга',chooseDate:'Изберете датум',chooseTime:'Изберете слободен термин',noSalons:'Сè уште нема активни салони.',noServices:'Овој салон сè уште нема објавено услуги.',noSlots:'Нема слободни термини за овој датум. Изберете друг датум.',booked:'Барањето за термин е успешно испратено.',bookingError:'Резервацијата не успеа: ',loading:'Се вчитува…',noHours:'Сопственикот сè уште нема поставено работно време за овој ден.',loadError:'Грешка при вчитување'},
 zh:{eyebrow:'顾客预约',title:'查找美容院并预约',intro:'无需注册，也无需电子邮箱。只需填写姓名和电话号码。',salon:'美容院',service:'服务',date:'日期',time:'可预约时间',name:'姓名',phone:'电话号码',submit:'确认预约',navBook:'预约',navOwner:'美容院注册',navLogin:'业主登录',chooseSalon:'选择美容院',chooseService:'选择服务',chooseDate:'选择日期',chooseTime:'选择可预约时间',noSalons:'目前没有已登记的营业美容院。',noServices:'该美容院尚未发布服务。',noSlots:'所选日期没有空闲时段，请选择其他日期。',booked:'预约已成功发送给美容院。',bookingError:'预约失败：',loading:'正在加载…',noHours:'美容院尚未设置该日营业时间。',loadError:'加载错误'}
 };
-function ui(key){const t=bookingText[language]||bookingText.en;return t[key]??bookingText.en[key]??key}
+function ui(key){const t=bookingText[customerLanguage]||bookingText.en;return t[key]??bookingText.en[key]??key}
 const ownerUiText={sr:{signedIn:'Prijavljeni ste kao',owner:'vlasnik',loadError:'Ne mogu da učitam salone:',noSalon:'Za ovaj nalog još nije registrovan salon.',appointmentsError:'Greška pri učitavanju rezervacija:',noAppointments:'Još nema rezervacija.',customer:'Mušterija',service:'Usluga'},en:{signedIn:'Signed in as',owner:'owner',loadError:'Could not load salons:',noSalon:'No salon has been registered for this account yet.',appointmentsError:'Could not load appointments:',noAppointments:'There are no appointments yet.',customer:'Customer',service:'Service'},de:{signedIn:'Angemeldet als',owner:'Inhaber',loadError:'Salons konnten nicht geladen werden:',noSalon:'Für dieses Konto wurde noch kein Salon registriert.',appointmentsError:'Termine konnten nicht geladen werden:',noAppointments:'Es gibt noch keine Termine.',customer:'Kunde',service:'Dienstleistung'}};
 function ownerUi(key){return ownerUiText[language]?.[key]??ownerUiText.en[key]??key}
-function translateBookingUI(){const t=bookingText[language]||bookingText.en;const map={bookingEyebrow:'eyebrow',bookingTitle:'title',bookingIntro:'intro',bookSalonLabel:'salon',bookServiceLabel:'service',bookDateLabel:'date',bookTimeLabel:'time',customerNameLabel:'name',customerPhoneLabel:'phone',bookSubmit:'submit',navBook:'navBook',navOwner:'navOwner',navLogin:'navLogin'};Object.entries(map).forEach(([id,key])=>{if($(id))$(id).textContent=t[key]});if($('bookSalon').options.length)$('bookSalon').options[0].textContent=t.chooseSalon;if($('bookService').options.length&&!$('bookService').value)$('bookService').options[0].textContent=t.chooseService;if($('bookTime').options.length&&!$('bookTime').value)$('bookTime').options[0].textContent=t.chooseTime;}
-$('bookingLanguage').addEventListener('change',()=>setManualLanguage($('bookingLanguage').value));
+function translateBookingUI(){document.documentElement.lang=customerLanguage==='zh'?'zh-CN':customerLanguage;const t=bookingText[customerLanguage]||bookingText.en;const map={bookingEyebrow:'eyebrow',bookingTitle:'title',bookingIntro:'intro',bookSalonLabel:'salon',bookServiceLabel:'service',bookDateLabel:'date',bookTimeLabel:'time',customerNameLabel:'name',customerPhoneLabel:'phone',bookSubmit:'submit',navBook:'navBook',navOwner:'navOwner',navLogin:'navLogin'};Object.entries(map).forEach(([id,key])=>{if($(id))$(id).textContent=t[key]});if($('bookSalon').options.length)$('bookSalon').options[0].textContent=t.chooseSalon;if($('bookService').options.length&&!$('bookService').value)$('bookService').options[0].textContent=t.chooseService;if($('bookTime').options.length&&!$('bookTime').value)$('bookTime').options[0].textContent=t.chooseTime;}
+$('bookingLanguage').addEventListener('change',()=>setManualCustomerLanguage($('bookingLanguage').value));
 function hideMainPanels(){['homePanel','registrationIntro','step1','step2','step3','authPanel','customerPanel','ownerDashboard'].forEach(id=>$(id)?.classList.add('hidden'))}
 function openHome(){hideMainPanels();$('homePanel').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
-function openBooking(){hideMainPanels();const customerCountry=localStorage.getItem('myAppointmentCustomerCountry')||localStorage.getItem('myAppointmentSelectedCountry')||'RS';syncCountrySelectors(customerCountry,['bookingCountry']);$('customerPanel').classList.remove('hidden');language=(countryConfig[customerCountry]||countryConfig.RS).lang;localStorage.setItem('myAppointmentSelectedLanguage',language);syncLanguageSelectors();$('bookingLanguage').value=translations[language]?language:'en';translateBookingUI();loadPublicSalons();window.scrollTo({top:0,behavior:'smooth'})}
+function openBooking(){hideMainPanels();const customerCountry=localStorage.getItem('myAppointmentCustomerCountry')||'RS';syncCountrySelectors(customerCountry,['bookingCountry']);$('customerPanel').classList.remove('hidden');const savedCustomerLanguage=localStorage.getItem('myAppointmentCustomerLanguage');customerLanguage=savedCustomerLanguage&&bookingText[savedCustomerLanguage]?savedCustomerLanguage:(countryConfig[customerCountry]||countryConfig.RS).lang;localStorage.setItem('myAppointmentCustomerLanguage',customerLanguage);$('bookingLanguage').value=customerLanguage;translateBookingUI();loadPublicSalons();window.scrollTo({top:0,behavior:'smooth'})}
 function openOwnerRegistration(){hideMainPanels();restoreOwnerCountry('');$('registrationIntro').classList.remove('hidden');$('step1').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
 $('homeBook').onclick=openBooking;$('homeOwner').onclick=openOwnerRegistration;
 $('navBook').onclick=openBooking;$('navOwner').onclick=openOwnerRegistration;$('navLogin').onclick=()=>{showAuthPanel(null);$('loginEmail').value='';$('loginPassword').value=''};
@@ -823,9 +876,9 @@ const savedCountry=localStorage.getItem('myAppointmentOwnerCountry')||localStora
 if(savedCountry&&countryConfig[savedCountry])$('country').value=savedCountry;
 syncCountrySelectors(localStorage.getItem('myAppointmentCustomerCountry')||savedCountry||'RS',['bookingCountry']);
 const initialCountry=countryConfig[$('country').value]||countryConfig.RS;
-// On startup, the selected country is the source of truth for the default language and currency.
-// A manual language choice can still be made afterwards using the language selectors.
-language=initialCountry.lang;
+// Keep the owner's manual language choice between visits; use the country default only on first visit.
+const savedOwnerLanguage=localStorage.getItem('myAppointmentOwnerLanguage')||localStorage.getItem('myAppointmentSelectedLanguage');
+language=(savedOwnerLanguage&&translations[savedOwnerLanguage])?savedOwnerLanguage:initialCountry.lang;
 localStorage.setItem('myAppointmentSelectedLanguage',language);
 $('language').value=language;
 $('currency').value=initialCountry.currency;
