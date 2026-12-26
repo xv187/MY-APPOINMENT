@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#8b949e">
+<meta name="theme-color" content="#c6a15b">
 <title>MY APPOINTMENT — Beauty Salon Booking</title>
 <style>
-:root{--gold:#b99a5b;--gold-dark:#856a35;--cream:#fbf8f0;--ink:#292722;--muted:#746f64;--line:#e7dfcf;--soft:#f3eee3}
+:root{--gold:#b58b3b;--gold-dark:#8c6828;--cream:#fffdf8;--ink:#302b23;--muted:#756f64;--line:#e9dfcc;--soft:#f8f2e6}
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 header{max-width:1120px;margin:auto;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{color:var(--gold-dark);font-weight:800;letter-spacing:.12em;display:flex;align-items:center;gap:10px}.brand small{display:block;color:var(--gold);font-size:10px;letter-spacing:.14em}.brand-mark{width:42px;height:42px;flex:0 0 42px;border:1.5px solid var(--gold);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:600 15px/1 Georgia,serif;letter-spacing:-.12em;color:var(--gold-dark);box-shadow:inset 0 0 0 2px #fff8;}.brand-mark span{font-size:10px;color:var(--gold);margin:0 1px}
+.brand{color:var(--gold-dark);font-weight:800;letter-spacing:.12em}.brand small{display:block;color:var(--gold);font-size:10px;letter-spacing:.14em}
 main{max-width:780px;margin:24px auto;padding:0 18px 50px}
 .eyebrow{text-align:center;color:var(--gold-dark);font-size:12px;font-weight:700;letter-spacing:.18em}
 h1{text-align:center;font:500 clamp(30px,6vw,46px)/1.15 Georgia,serif;color:var(--gold-dark);margin:10px 0}
 .intro{text-align:center;color:var(--muted);max-width:580px;margin:0 auto 25px}
-.card{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 12px 35px #303a440a}
+.card{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 12px 35px #39294a0a}
 h2{font-size:19px;color:var(--gold-dark);margin:0 0 5px}.hint{color:var(--muted);font-size:13px;margin:0 0 18px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
 .field label{font-size:13px;font-weight:650;color:var(--gold-dark)}
 select,input{font:inherit;border:1px solid var(--line);border-radius:10px;padding:11px;background:white;color:var(--ink);width:100%;min-height:46px}
-select:focus,input:focus,button:focus-visible{outline:2px solid #c5a66a;outline-offset:2px}select:disabled{opacity:1;background:#f3eee3;color:var(--ink);cursor:not-allowed}
+select:focus,input:focus,button:focus-visible{outline:2px solid #d9bf89;outline-offset:2px}select:disabled{opacity:1;background:#f8f2e6;color:var(--ink);cursor:not-allowed}
 .full{grid-column:1/-1}
 .btn{border:0;border-radius:11px;padding:13px 18px;font-weight:700;cursor:pointer}
 .primary{background:var(--gold);color:white}.primary:hover{background:var(--gold-dark)}
@@ -29,13 +29,13 @@ select:focus,input:focus,button:focus-visible{outline:2px solid #c5a66a;outline-
 .actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
 .actions .primary{margin-left:auto}
 .step{display:flex;gap:7px;justify-content:center;margin:18px 0 24px}
-.dot{width:9px;height:9px;border-radius:50%;background:#e1e5e9}.dot.active{background:var(--gold)}
-.service{border:1px solid var(--line);border-radius:13px;padding:13px;margin:12px 0;background:#fbfcfd}
+.dot{width:9px;height:9px;border-radius:50%;background:#e6dfd5}.dot.active{background:var(--gold)}
+.service{border:1px solid var(--line);border-radius:13px;padding:13px;margin:12px 0;background:#fffdfa}
 .service-grid{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;align-items:end}
 .service label{display:block;font-size:11px;color:var(--muted);margin:0 0 4px}
 .remove{background:#f8eeee;color:#8a3c3c;border:0;border-radius:9px;padding:10px;cursor:pointer}
 .notice{display:none;margin-top:15px;padding:12px;border-radius:10px;background:var(--soft);color:var(--gold-dark);font-size:13px}
-.notice.show{display:block}.summary{background:#f4f6f8;border:1px solid #dce2e8;border-radius:12px;padding:15px;margin-top:15px}
+.notice.show{display:block}.summary{background:#fffaf0;border:1px solid #eee1c7;border-radius:12px;padding:15px;margin-top:15px}
 .hidden{display:none!important}
 .topnav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.home-language{width:auto;min-width:132px;min-height:42px;padding:8px 10px;font-size:13px}.topnav .btn{padding:9px 12px;font-size:13px}
 .hours-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
@@ -43,12 +43,12 @@ select:focus,input:focus,button:focus-visible{outline:2px solid #c5a66a;outline-
 .hour-row input[type=time]{min-height:36px;padding:5px;font-size:12px;width:100px}.hour-row input[type=checkbox]{width:auto;min-height:0}
 .booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.slot-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.slot{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;color:var(--gold-dark);cursor:pointer}.slot.selected{background:var(--gold);color:white}.result-row{padding:12px 0;border-bottom:1px solid var(--line)}
 @media(max-width:600px){.topnav{width:100%}.topnav .btn{flex:1}.hours-grid,.booking-grid{grid-template-columns:1fr}.hour-row{grid-template-columns:1fr auto auto}.hour-row input[type=time]{width:90px}}
-footer{text-align:center;color:#818b96;font-size:12px;padding:0 15px 25px}
+footer{text-align:center;color:#99919c;font-size:12px;padding:0 15px 25px}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.service-grid{grid-template-columns:1fr 1fr}.service-grid .wide{grid-column:1/-1}.card{padding:18px}.actions .btn{flex:1}}
 
 /* Landing page */
 .home-hero{max-width:780px;margin:34px auto 28px;padding:0 18px;text-align:center}
-.home-panel{background:linear-gradient(145deg,#fcfdfe 0%,#edf0f3 100%);border:1px solid #d4dbe2;border-radius:24px;padding:clamp(24px,5vw,44px);box-shadow:0 16px 42px rgba(48,58,68,.09)}
+.home-panel{background:linear-gradient(145deg,#fffefa 0%,#f8f1e4 100%);border:1px solid #e6d7b8;border-radius:24px;padding:clamp(24px,5vw,44px);box-shadow:0 16px 42px rgba(80,58,20,.08)}
 .home-mark{width:76px;height:76px;margin:0 auto 16px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold-dark);font:52px/1 Georgia,serif;position:relative}
 .home-mark:after{content:"";position:absolute;width:88px;height:22px;border-top:2px solid var(--gold);border-radius:50%;transform:rotate(-28deg)}
 .home-kicker{color:var(--gold-dark);font-size:11px;font-weight:750;letter-spacing:.22em;text-transform:uppercase}
@@ -56,13 +56,13 @@ footer{text-align:center;color:#818b96;font-size:12px;padding:0 15px 25px}
 .home-copy{max-width:540px;margin:0 auto 26px;color:var(--muted)}
 .home-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin:0 auto}
 .home-choice{min-height:58px;padding:15px 18px;font-size:15px}
-.home-foot{margin:24px auto 0;color:var(--muted);font-size:12px;letter-spacing:.03em}.home-promise{max-width:760px;margin:24px auto 0;text-align:center}.home-promise h2{font:500 clamp(23px,4vw,30px)/1.2 Georgia,serif;color:var(--gold-dark);margin:0 0 9px}.home-promise>p{color:var(--muted);max-width:620px;margin:0 auto 18px}.home-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:left}.home-benefit{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px}.home-benefit strong{display:block;color:var(--gold-dark);font:500 18px/1.25 Georgia,serif;margin-bottom:7px}.home-benefit span{display:block;color:var(--muted);font-size:13px}.home-audience{margin:17px auto 0;color:var(--gold-dark);font-size:13px;font-weight:650;letter-spacing:.03em}
+.home-foot{margin:24px auto 0;color:var(--muted);font-size:12px;letter-spacing:.03em}.home-promise{max-width:760px;margin:24px auto 0;text-align:center}.home-positioning{color:var(--gold-dark);font:600 clamp(21px,4.5vw,29px)/1.2 Georgia,serif;margin:0 auto 12px;letter-spacing:.01em}.home-promise h2{font:500 clamp(23px,4vw,30px)/1.2 Georgia,serif;color:var(--gold-dark);margin:0 0 9px}.home-promise>p{color:var(--muted);max-width:620px;margin:0 auto 18px}.home-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:left}.home-benefit{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px}.home-benefit strong{display:block;color:var(--gold-dark);font:500 18px/1.25 Georgia,serif;margin-bottom:7px}.home-benefit span{display:block;color:var(--muted);font-size:13px}.home-audience{margin:17px auto 0;color:var(--gold-dark);font-size:13px;font-weight:650;letter-spacing:.03em}
 @media(max-width:650px){.home-benefits{grid-template-columns:1fr}.home-benefit{padding:14px}}@media(max-width:520px){.home-actions{grid-template-columns:1fr}.home-panel{padding:26px 18px}.home-hero{margin-top:18px}.topnav .home-language{flex:1;width:100%}}
 
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="brand-mark">A<span>+</span>M</span><span>MY APPOINTMENT<small>BEAUTY SALON BOOKING</small></span></div><nav class="topnav"><select class="home-language" id="homeLanguage" aria-label="Language"><option value="sr">Srpski</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pt">Português</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="hr">Hrvatski</option><option value="bs">Bosanski</option><option value="cnr">Crnogorski</option><option value="sl">Slovenščina</option><option value="mk">Македонски</option><option value="zh">简体中文</option></select><button class="btn secondary" id="navBook" type="button">Zakaži termin</button><button class="btn secondary" id="navOwner" type="button">Registracija salona</button><button class="btn secondary" id="navLogin" type="button">Prijava vlasnika</button></nav></header>
+<header><div class="brand">✦ MY APPOINTMENT<small>BEAUTY SALON BOOKING</small></div><nav class="topnav"><select class="home-language" id="homeLanguage" aria-label="Language"><option value="sr">Srpski</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pt">Português</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="hr">Hrvatski</option><option value="bs">Bosanski</option><option value="cnr">Crnogorski</option><option value="sl">Slovenščina</option><option value="mk">Македонски</option><option value="zh">简体中文</option></select><button class="btn secondary" id="navBook" type="button">Zakaži termin</button><button class="btn secondary" id="navOwner" type="button">Registracija salona</button><button class="btn secondary" id="navLogin" type="button">Prijava vlasnika</button></nav></header>
 <main>
 <section class="home-hero" id="homePanel">
   <div class="home-panel">
@@ -77,6 +77,7 @@ footer{text-align:center;color:#818b96;font-size:12px;padding:0 15px 25px}
     <p class="home-foot" id="homeTagline">Jednostavno zakazivanje. Više vremena za ono što je važno.</p>
   </div>
   <div class="home-promise">
+    <p class="home-positioning" id="homePositioning">Your Salon. Your Own Digital Space.</p>
     <h2 id="homePromiseTitle">Svaki salon zaslužuje svoj digitalni prostor.</h2>
     <p id="homePromiseCopy">MY APPOINTMENT je jednostavna platforma za salone lepote svih veličina — od malih porodičnih salona do velikih beauty timova.</p>
     <div class="home-benefits">
@@ -510,11 +511,30 @@ $('save').onclick=async()=>{
 // A saved unfinished registration must not block a different owner from starting.
 // Keep the old draft so its owner can resume it later with the matching email.
 $('newOwnerRegistration').onclick=()=>{
+  // Keep the previous owner's pending draft under their own email key, but
+  // clear the visible form so a different owner never inherits old details.
   $('authPanel').classList.add('hidden');
   $('authNotice').classList.remove('show');
+  $('authNotice').textContent='';
   $('loginEmail').value='';
   $('loginPassword').value='';
-  $('password').value='';
+  ['owner','email','password','salonName','city','address','phone'].forEach(id=>$(id).value='');
+  $('type').value='hair';
+  $('serviceList').innerHTML='';
+  serviceCount=0;
+  addService();
+  [0,1,2,3,4,5,6].forEach(day=>{
+    const closed=$('closed-'+day);
+    closed.checked=day===0;
+    $('open-'+day).value='09:00';
+    $('close-'+day).value=day===6?'14:00':'17:00';
+    $('open-'+day).disabled=closed.checked;
+    $('close-'+day).disabled=closed.checked;
+  });
+  $('summary').classList.add('hidden');
+  $('notice').classList.remove('show');
+  $('save').disabled=false;
+  countryChanged();
   show(1);
 };
 
@@ -761,53 +781,5 @@ countryChanged();
 if(savedLanguage&&translations[savedLanguage]){language=savedLanguage;$('language').value=savedLanguage;translate();}
 addService();
 </script>
-
-<script>
-/* Complete owner dashboard translations for all supported app languages. */
-const ownerDashboardI18n = {
-  sr:{eyebrow:'MOJ SALON',title:'Rezervacije salona',welcome:'Prijavljeni ste kao vlasnik.',refresh:'Osveži rezervacije',logout:'Odjavi se'},
-  en:{eyebrow:'MY SALON',title:'Salon bookings',welcome:'You are signed in as the owner.',refresh:'Refresh bookings',logout:'Log out'},
-  de:{eyebrow:'MEIN SALON',title:'Salonbuchungen',welcome:'Sie sind als Inhaber angemeldet.',refresh:'Buchungen aktualisieren',logout:'Abmelden'},
-  fr:{eyebrow:'MON SALON',title:'Réservations du salon',welcome:'Vous êtes connecté(e) en tant que propriétaire.',refresh:'Actualiser les réservations',logout:'Se déconnecter'},
-  es:{eyebrow:'MI SALÓN',title:'Reservas del salón',welcome:'Has iniciado sesión como propietario.',refresh:'Actualizar reservas',logout:'Cerrar sesión'},
-  it:{eyebrow:'IL MIO SALONE',title:'Prenotazioni del salone',welcome:'Hai effettuato l’accesso come proprietario.',refresh:'Aggiorna prenotazioni',logout:'Esci'},
-  nl:{eyebrow:'MIJN SALON',title:'Salonboekingen',welcome:'Je bent ingelogd als eigenaar.',refresh:'Boekingen vernieuwen',logout:'Uitloggen'},
-  pt:{eyebrow:'O MEU SALÃO',title:'Marcações do salão',welcome:'Tem sessão iniciada como proprietário.',refresh:'Atualizar marcações',logout:'Terminar sessão'},
-  el:{eyebrow:'ΤΟ ΣΑΛΟΝΙ ΜΟΥ',title:'Κρατήσεις σαλονιού',welcome:'Έχετε συνδεθεί ως ιδιοκτήτης.',refresh:'Ανανέωση κρατήσεων',logout:'Αποσύνδεση'},
-  tr:{eyebrow:'SALONUM',title:'Salon randevuları',welcome:'İşletme sahibi olarak giriş yaptınız.',refresh:'Randevuları yenile',logout:'Çıkış yap'},
-  pl:{eyebrow:'MÓJ SALON',title:'Rezerwacje salonu',welcome:'Zalogowano jako właściciel.',refresh:'Odśwież rezerwacje',logout:'Wyloguj się'},
-  cs:{eyebrow:'MŮJ SALON',title:'Rezervace salonu',welcome:'Jste přihlášeni jako majitel.',refresh:'Obnovit rezervace',logout:'Odhlásit se'},
-  sv:{eyebrow:'MIN SALONG',title:'Salongens bokningar',welcome:'Du är inloggad som ägare.',refresh:'Uppdatera bokningar',logout:'Logga ut'},
-  no:{eyebrow:'MIN SALONG',title:'Salongbestillinger',welcome:'Du er logget inn som eier.',refresh:'Oppdater bestillinger',logout:'Logg ut'},
-  da:{eyebrow:'MIN SALON',title:'Salonbookinger',welcome:'Du er logget ind som ejer.',refresh:'Opdater bookinger',logout:'Log ud'},
-  hr:{eyebrow:'MOJ SALON',title:'Rezervacije salona',welcome:'Prijavljeni ste kao vlasnik.',refresh:'Osvježi rezervacije',logout:'Odjavi se'},
-  bs:{eyebrow:'MOJ SALON',title:'Rezervacije salona',welcome:'Prijavljeni ste kao vlasnik.',refresh:'Osvježi rezervacije',logout:'Odjavi se'},
-  cnr:{eyebrow:'MOJ SALON',title:'Rezervacije salona',welcome:'Prijavljeni ste kao vlasnik.',refresh:'Osvježi rezervacije',logout:'Odjavi se'},
-  sl:{eyebrow:'MOJ SALON',title:'Rezervacije salona',welcome:'Prijavljeni ste kot lastnik.',refresh:'Osveži rezervacije',logout:'Odjava'},
-  mk:{eyebrow:'МОЈ САЛОН',title:'Резервации во салонот',welcome:'Најавени сте како сопственик.',refresh:'Освежи резервации',logout:'Одјави се'},
-  zh:{eyebrow:'我的美容院',title:'美容院预约',welcome:'您已作为业主登录。',refresh:'刷新预约',logout:'退出登录'}
-};
-function translateOwnerDashboard(){
-  const t = ownerDashboardI18n[language] || ownerDashboardI18n.en;
-  const panel = document.getElementById('ownerDashboard');
-  if(!panel) return;
-  const eyebrow = panel.querySelector('.eyebrow');
-  const title = panel.querySelector('h1');
-  if(eyebrow) eyebrow.textContent = t.eyebrow;
-  if(title) title.textContent = t.title;
-  const welcome = document.getElementById('ownerWelcome');
-  if(welcome) welcome.textContent = t.welcome;
-  const refresh = document.getElementById('refreshOwner');
-  const logout = document.getElementById('ownerLogout');
-  if(refresh) refresh.textContent = t.refresh;
-  if(logout) logout.textContent = t.logout;
-}
-const _myAppointmentOriginalTranslate = translate;
-translate = function(){
-  _myAppointmentOriginalTranslate();
-  translateOwnerDashboard();
-};
-</script>
-
 </body>
 </html>
