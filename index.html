@@ -144,6 +144,7 @@ footer{text-align:center;color:#818b96;font-size:12px;padding:0 15px 25px}
 </section>
 
 <section class="card hidden" id="authPanel">
+  <div class="field"><label for="authLanguage">Jezik / Language</label><select id="authLanguage" aria-label="Jezik / Language"></select></div>
   <h2 id="authTitle">Potvrdite imejl adresu</h2>
   <p class="hint" id="authMessage">Proverite imejl, potvrdite nalog, a zatim se prijavite da završite registraciju salona.</p>
   <div class="field"><label for="loginEmail" id="loginEmailLabel">Imejl adresa</label><input id="loginEmail" type="email" autocomplete="email"></div>
@@ -287,6 +288,14 @@ function countryChanged(){
 }
 $('country').addEventListener('change',countryChanged);
 $('language').addEventListener('change',()=>{language=$('language').value;localStorage.setItem('myAppointmentSelectedLanguage',language);translate();if(!$('authPanel').classList.contains('hidden'))showAuthPanel();});
+$('authLanguage').addEventListener('change',()=>{
+ language=$('authLanguage').value;
+ localStorage.setItem('myAppointmentSelectedLanguage',language);
+ $('language').value=language;
+ const currentMessage=$('authMessage').classList.contains('hidden')?null:$('authMessage').textContent;
+ translate();
+ showAuthPanel(currentMessage);
+});
 $('homeLanguage').addEventListener('change',()=>{language=$('homeLanguage').value;localStorage.setItem('myAppointmentSelectedLanguage',language);$('language').value=language;translate();});
 // The selected country sets a default currency; the owner can change it when needed.
 function show(n){$('registrationIntro').classList.remove('hidden');[1,2,3].forEach(i=>{$('step'+i).classList.toggle('hidden',i!==n);$('d'+i).classList.toggle('active',i<=n)});window.scrollTo({top:0,behavior:'smooth'})}
@@ -382,6 +391,7 @@ function showAuthPanel(message){
   if(typeof hideMainPanels==='function') hideMainPanels();
   [1,2,3].forEach(i=>$('step'+i).classList.add('hidden'));
   $('authPanel').classList.remove('hidden');
+  if($('authLanguage')){$('authLanguage').innerHTML=$('language').innerHTML;$('authLanguage').value=language;}
   $('authTitle').textContent=authText('title');
   $('authMessage').textContent=message===null?'':(message||authText('message'));
   $('authMessage').classList.toggle('hidden',message===null);
