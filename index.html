@@ -277,7 +277,7 @@ function translate(){
  if($('newOwnerRegistration')) $('newOwnerRegistration').textContent=authText('newOwner');
  document.querySelectorAll('.service').forEach(updateServiceLabels);
  let countryNames;
- try{countryNames=new Intl.DisplayNames([language],{type:'region'});}catch(e){countryNames=new Intl.DisplayNames(['en'],{type:'region'});}
+ try{countryNames=new Intl.DisplayNames(['en'],{type:'region'});}catch(e){countryNames=new Intl.DisplayNames(['en'],{type:'region'});}
  document.querySelectorAll('#country option, #bookingCountry option, #authCountry option').forEach(option=>{
    if(option.value) option.textContent=countryNames.of(option.value)||option.textContent;
  });
