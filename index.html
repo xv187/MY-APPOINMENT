@@ -156,7 +156,7 @@ footer{text-align:center;color:#818b96;font-size:12px;padding:0 15px 25px}
 </section>
 
 <section class="card hidden" id="customerPanel">
- <div class="field"><label for="bookingCountry" data-i18n="country">Država</label><select id="bookingCountry" class="home-language" aria-label="Country / Država" autocomplete="country" disabled>
+ <div class="field"><label for="bookingCountry" data-i18n="country">Država</label><select id="bookingCountry" class="home-language" aria-label="Country / Država" autocomplete="country">
 <option value="RS" selected>Srbija</option><option value="DE">Nemačka</option><option value="FR">Francuska</option><option value="IT">Italija</option><option value="ES">Španija</option><option value="GB">Ujedinjeno Kraljevstvo</option><option value="US">Sjedinjene Američke Države</option><option value="AT">Austrija</option><option value="CH">Švajcarska</option><option value="HR">Hrvatska</option><option value="BA">Bosna i Hercegovina</option><option value="ME">Crna Gora</option><option value="SI">Slovenija</option><option value="MK">Severna Makedonija</option><option value="NL">Holandija</option><option value="BE">Belgija</option><option value="PT">Portugal</option><option value="GR">Grčka</option><option value="TR">Turska</option><option value="PL">Poljska</option><option value="CZ">Češka</option><option value="SE">Švedska</option><option value="NO">Norveška</option><option value="DK">Danska</option><option value="AU">Australija</option><option value="CA">Kanada</option><option value="CN">Kina</option>
 </select></div>
  <div class="field"><label for="bookingLanguage">Jezik / Language</label><select id="bookingLanguage"><option value="sr">Srpski</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pt">Português</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="hr">Hrvatski</option><option value="bs">Bosanski</option><option value="cnr">Crnogorski</option><option value="sl">Slovenščina</option><option value="mk">Македонски</option><option value="zh">简体中文</option></select></div><div class="eyebrow" id="bookingEyebrow">ZA MUŠTERIJE</div><h1 id="bookingTitle">Pronađite salon i zakažite termin</h1><p class="intro" id="bookingIntro">Bez registracije i bez imejl adrese. Potrebni su samo ime i telefon.</p>
@@ -281,31 +281,41 @@ function translate(){
    if(option.value) option.textContent=countryNames.of(option.value)||option.textContent;
  });
 }
-function syncCountrySelectors(selected){
- const country=selected||localStorage.getItem('myAppointmentSelectedCountry')||$('country')?.value||'RS';
- ['country','bookingCountry'].forEach(id=>{
-  const el=$(id);if(el&&[...el.options].some(o=>o.value===country))el.value=country;
- });
+function syncCountrySelectors(selected,ids=['country','bookingCountry']){
+ const country=selected||localStorage.getItem('myAppointmentSelectedCountry')||'RS';
+ ids.forEach(id=>{const el=$(id);if(el&&[...el.options].some(o=>o.value===country))el.value=country;});
+}
+function applyCountryDefaults(selected,context='owner'){
+ const country=countryConfig[selected]?selected:'RS',cfg=countryConfig[country];
+ if(context==='owner'){
+  $('country').value=country;localStorage.setItem('myAppointmentOwnerCountry',country);localStorage.setItem('myAppointmentSelectedCountry',country);
+  if($('currency'))$('currency').value=cfg.currency;
+ }else{$('bookingCountry').value=country;localStorage.setItem('myAppointmentCustomerCountry',country);}
+ language=cfg.lang;localStorage.setItem('myAppointmentSelectedLanguage',language);syncLanguageSelectors();translate();
+ if(!$('authPanel').classList.contains('hidden'))showAuthPanel();
+ if(!$('customerPanel').classList.contains('hidden'))translateBookingUI();
+}
+function restoreOwnerCountry(email){
+ const normalized=normalizedEmail(email);let draft=null;
+ if(normalized)try{draft=JSON.parse(localStorage.getItem(pendingKey(normalized))||'null')}catch(e){}
+ if(!draft){const latest=normalizedEmail(localStorage.getItem(PENDING_LATEST_KEY));if(latest)try{draft=JSON.parse(localStorage.getItem(pendingKey(latest))||'null')}catch(e){}}
+ const country=draft?.country||localStorage.getItem('myAppointmentOwnerCountry')||localStorage.getItem('myAppointmentSelectedCountry')||'RS';
+ if(countryConfig[country]){
+  $('country').value=country;localStorage.setItem('myAppointmentOwnerCountry',country);
+  if($('currency'))$('currency').value=draft?.currency||countryConfig[country].currency;
+  language=draft?.language&&translations[draft.language]?draft.language:countryConfig[country].lang;
+  localStorage.setItem('myAppointmentSelectedLanguage',language);syncLanguageSelectors();translate();
+ }
 }
 function syncLanguageSelectors(){
  ['homeLanguage','language','bookingLanguage','authLanguage'].forEach(id=>{
   const el=$(id);if(el&&[...el.options].some(o=>o.value===language))el.value=language;
  });
 }
-function countryChanged(sourceId='country'){
- const selected=$(sourceId)?.value||'RS';
- syncCountrySelectors(selected);
- const cfg=countryConfig[selected]||{lang:'en',currency:'EUR'};
- localStorage.setItem('myAppointmentSelectedCountry',selected);
- if($('currency'))$('currency').value=cfg.currency;
- language=cfg.lang;
- localStorage.setItem('myAppointmentSelectedLanguage',language);
- syncLanguageSelectors();
- translate();
- if(!$('authPanel').classList.contains('hidden'))showAuthPanel();
- if(!$('customerPanel').classList.contains('hidden'))translateBookingUI();
-}
-$('country').addEventListener('change',()=>countryChanged('country'));
+function countryChanged(){applyCountryDefaults($('country').value,'owner');}
+function customerCountryChanged(){applyCountryDefaults($('bookingCountry').value,'customer');}
+$('country').addEventListener('change',countryChanged);
+$('bookingCountry').addEventListener('change',customerCountryChanged);
 function setManualLanguage(next){
  language=next;
  localStorage.setItem('myAppointmentSelectedLanguage',language);
@@ -406,6 +416,7 @@ function authText(key){
   return detailed[language]?.[key]||detailed.en[key]||key;
 }
 function showAuthPanel(message){
+  restoreOwnerCountry($('loginEmail')?.value||'');
   const savedLanguage=localStorage.getItem('myAppointmentSelectedLanguage');
   if(savedLanguage&&translations[savedLanguage]) language=savedLanguage;
   if(typeof hideMainPanels==='function') hideMainPanels();
@@ -568,6 +579,7 @@ $('newOwnerRegistration').onclick=()=>{
   show(1);
 };
 
+$('loginEmail').addEventListener('change',()=>restoreOwnerCountry($('loginEmail').value));
 $('loginFinish').onclick=async()=>{
   const email=normalizedEmail($('loginEmail').value),password=$('loginPassword').value;
   if(!email||!password){$('authNotice').textContent=authText('missing');$('authNotice').classList.add('show');return;}
@@ -672,8 +684,8 @@ function translateBookingUI(){const t=bookingText[language]||bookingText.en;cons
 $('bookingLanguage').addEventListener('change',()=>setManualLanguage($('bookingLanguage').value));
 function hideMainPanels(){['homePanel','registrationIntro','step1','step2','step3','authPanel','customerPanel','ownerDashboard'].forEach(id=>$(id)?.classList.add('hidden'))}
 function openHome(){hideMainPanels();$('homePanel').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
-function openBooking(){hideMainPanels();syncCountrySelectors($('country').value||localStorage.getItem('myAppointmentSelectedCountry')||'RS');$('customerPanel').classList.remove('hidden');$('bookingLanguage').value=translations[language]?language:'en';translateBookingUI();loadPublicSalons();window.scrollTo({top:0,behavior:'smooth'})}
-function openOwnerRegistration(){hideMainPanels();$('registrationIntro').classList.remove('hidden');$('step1').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+function openBooking(){hideMainPanels();const customerCountry=localStorage.getItem('myAppointmentCustomerCountry')||localStorage.getItem('myAppointmentSelectedCountry')||'RS';syncCountrySelectors(customerCountry,['bookingCountry']);$('customerPanel').classList.remove('hidden');language=(countryConfig[customerCountry]||countryConfig.RS).lang;localStorage.setItem('myAppointmentSelectedLanguage',language);syncLanguageSelectors();$('bookingLanguage').value=translations[language]?language:'en';translateBookingUI();loadPublicSalons();window.scrollTo({top:0,behavior:'smooth'})}
+function openOwnerRegistration(){hideMainPanels();restoreOwnerCountry('');$('registrationIntro').classList.remove('hidden');$('step1').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})})}
 $('homeBook').onclick=openBooking;$('homeOwner').onclick=openOwnerRegistration;
 $('navBook').onclick=openBooking;$('navOwner').onclick=openOwnerRegistration;$('navLogin').onclick=()=>{showAuthPanel(null);$('loginEmail').value='';$('loginPassword').value=''};
 async function loadPublicSalons(){
@@ -805,9 +817,9 @@ $('refreshOwner').onclick=async()=>{const {data:{user}}=await db.auth.getUser();
 $('ownerLogout').onclick=async()=>{await db.auth.signOut();hideMainPanels();openBooking()};
 for(let day=0;day<7;day++)$('closed-'+day).addEventListener('change',e=>{$('open-'+day).disabled=e.target.checked;$('close-'+day).disabled=e.target.checked});
 
-const savedCountry=localStorage.getItem('myAppointmentSelectedCountry');
+const savedCountry=localStorage.getItem('myAppointmentOwnerCountry')||localStorage.getItem('myAppointmentSelectedCountry');
 if(savedCountry&&countryConfig[savedCountry])$('country').value=savedCountry;
-syncCountrySelectors(savedCountry||$('country').value);
+syncCountrySelectors(localStorage.getItem('myAppointmentCustomerCountry')||savedCountry||'RS',['bookingCountry']);
 const initialCountry=countryConfig[$('country').value]||countryConfig.RS;
 // On startup, the selected country is the source of truth for the default language and currency.
 // A manual language choice can still be made afterwards using the language selectors.
