@@ -797,9 +797,11 @@ for(let day=0;day<7;day++)$('closed-'+day).addEventListener('change',e=>{$('open
 
 const savedCountry=localStorage.getItem('myAppointmentSelectedCountry');
 if(savedCountry&&countryConfig[savedCountry])$('country').value=savedCountry;
-const savedLanguage=localStorage.getItem('myAppointmentSelectedLanguage');
 const initialCountry=countryConfig[$('country').value]||countryConfig.RS;
-language=(savedLanguage&&translations[savedLanguage])?savedLanguage:initialCountry.lang;
+// On startup, the selected country is the source of truth for the default language and currency.
+// A manual language choice can still be made afterwards using the language selectors.
+language=initialCountry.lang;
+localStorage.setItem('myAppointmentSelectedLanguage',language);
 $('language').value=language;
 $('currency').value=initialCountry.currency;
 syncLanguageSelectors();
