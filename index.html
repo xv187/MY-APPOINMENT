@@ -687,7 +687,7 @@ $('bookingLanguage').addEventListener('change',()=>setManualLanguage($('bookingL
 function hideMainPanels(){['homePanel','registrationIntro','step1','step2','step3','authPanel','customerPanel','ownerDashboard'].forEach(id=>$(id)?.classList.add('hidden'))}
 function openHome(){hideMainPanels();$('homePanel').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
 function openBooking(){hideMainPanels();const customerCountry=localStorage.getItem('myAppointmentCustomerCountry')||localStorage.getItem('myAppointmentSelectedCountry')||'RS';syncCountrySelectors(customerCountry,['bookingCountry']);$('customerPanel').classList.remove('hidden');language=(countryConfig[customerCountry]||countryConfig.RS).lang;localStorage.setItem('myAppointmentSelectedLanguage',language);syncLanguageSelectors();$('bookingLanguage').value=translations[language]?language:'en';translateBookingUI();loadPublicSalons();window.scrollTo({top:0,behavior:'smooth'})}
-function openOwnerRegistration(){hideMainPanels();restoreOwnerCountry('');$('registrationIntro').classList.remove('hidden');$('step1').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})})}
+function openOwnerRegistration(){hideMainPanels();restoreOwnerCountry('');$('registrationIntro').classList.remove('hidden');$('step1').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
 $('homeBook').onclick=openBooking;$('homeOwner').onclick=openOwnerRegistration;
 $('navBook').onclick=openBooking;$('navOwner').onclick=openOwnerRegistration;$('navLogin').onclick=()=>{showAuthPanel(null);$('loginEmail').value='';$('loginPassword').value=''};
 async function loadPublicSalons(){
