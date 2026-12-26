@@ -129,15 +129,15 @@ footer{text-align:center;color:#818b96;font-size:12px;padding:0 15px 25px}
 <section class="card hidden" id="step3">
 <h2 data-i18n="services">Dodajte usluge</h2><p class="hint" data-i18n="servicesHint">Unesite usluge koje nudite, njihove cene i trajanje. Kasnije ih možete menjati.</p>
 <div id="serviceList"></div><button class="btn secondary" id="addService" data-i18n="addService">＋ Dodaj još jednu uslugu</button>
-<h2 style="margin-top:24px">Radno vreme salona</h2><p class="hint">Podesite radno vreme za svaki dan. Predlog je 09:00–17:00; slobodno promenite.</p>
+<h2 id="hoursTitle" style="margin-top:24px">Radno vreme salona</h2><p class="hint" id="hoursHint">Podesite radno vreme za svaki dan. Predlog je 09:00–17:00; slobodno promenite.</p>
 <div class="hours-grid" id="hoursGrid">
-<div class="hour-row"><b>Nedelja</b><label><input type="checkbox" id="closed-0" checked> Zatvoreno</label><input type="time" id="open-0" value="09:00" disabled><input type="time" id="close-0" value="17:00" disabled></div>
-<div class="hour-row"><b>Ponedeljak</b><label><input type="checkbox" id="closed-1"> Zatvoreno</label><input type="time" id="open-1" value="09:00"><input type="time" id="close-1" value="17:00"></div>
-<div class="hour-row"><b>Utorak</b><label><input type="checkbox" id="closed-2"> Zatvoreno</label><input type="time" id="open-2" value="09:00"><input type="time" id="close-2" value="17:00"></div>
-<div class="hour-row"><b>Sreda</b><label><input type="checkbox" id="closed-3"> Zatvoreno</label><input type="time" id="open-3" value="09:00"><input type="time" id="close-3" value="17:00"></div>
-<div class="hour-row"><b>Četvrtak</b><label><input type="checkbox" id="closed-4"> Zatvoreno</label><input type="time" id="open-4" value="09:00"><input type="time" id="close-4" value="17:00"></div>
-<div class="hour-row"><b>Petak</b><label><input type="checkbox" id="closed-5"> Zatvoreno</label><input type="time" id="open-5" value="09:00"><input type="time" id="close-5" value="17:00"></div>
-<div class="hour-row"><b>Subota</b><label><input type="checkbox" id="closed-6"> Zatvoreno</label><input type="time" id="open-6" value="09:00"><input type="time" id="close-6" value="14:00"></div>
+<div class="hour-row"><b>Nedelja</b><label><input type="checkbox" id="closed-0" checked><span class="closed-text">Zatvoreno</span></label><input type="time" id="open-0" value="09:00" disabled><input type="time" id="close-0" value="17:00" disabled></div>
+<div class="hour-row"><b>Ponedeljak</b><label><input type="checkbox" id="closed-1"><span class="closed-text">Zatvoreno</span></label><input type="time" id="open-1" value="09:00"><input type="time" id="close-1" value="17:00"></div>
+<div class="hour-row"><b>Utorak</b><label><input type="checkbox" id="closed-2"><span class="closed-text">Zatvoreno</span></label><input type="time" id="open-2" value="09:00"><input type="time" id="close-2" value="17:00"></div>
+<div class="hour-row"><b>Sreda</b><label><input type="checkbox" id="closed-3"><span class="closed-text">Zatvoreno</span></label><input type="time" id="open-3" value="09:00"><input type="time" id="close-3" value="17:00"></div>
+<div class="hour-row"><b>Četvrtak</b><label><input type="checkbox" id="closed-4"><span class="closed-text">Zatvoreno</span></label><input type="time" id="open-4" value="09:00"><input type="time" id="close-4" value="17:00"></div>
+<div class="hour-row"><b>Petak</b><label><input type="checkbox" id="closed-5"><span class="closed-text">Zatvoreno</span></label><input type="time" id="open-5" value="09:00"><input type="time" id="close-5" value="17:00"></div>
+<div class="hour-row"><b>Subota</b><label><input type="checkbox" id="closed-6"><span class="closed-text">Zatvoreno</span></label><input type="time" id="open-6" value="09:00"><input type="time" id="close-6" value="14:00"></div>
 </div>
 <div class="actions"><button class="btn secondary" id="back2" data-i18n="back">← Nazad</button><button class="btn primary" id="save" data-i18n="save">Sačuvaj podatke</button></div>
 <div class="notice" id="notice" role="status" aria-live="polite"></div><div class="summary hidden" id="summary"></div>
@@ -265,8 +265,46 @@ function removePending(email){
   }
 }
 function tr(key){return translations[language]?.[key]||translations.en[key]||translations.sr[key]||key}
+const hoursLanguageText={
+sr:{title:'Radno vreme salona',hint:'Podesite radno vreme za svaki dan. Predlog je 09:00–17:00; slobodno promenite.',closed:'Zatvoreno'},
+en:{title:'Salon opening hours',hint:'Set opening hours for each day. Suggested hours: 09:00–17:00; you can change them.',closed:'Closed'},
+de:{title:'Öffnungszeiten des Salons',hint:'Legen Sie die Öffnungszeiten für jeden Tag fest. Vorschlag: 09:00–17:00; Sie können sie ändern.',closed:'Geschlossen'},
+fr:{title:'Horaires du salon',hint:'Définissez les horaires pour chaque jour. Suggestion : 09:00–17:00 ; vous pouvez les modifier.',closed:'Fermé'},
+es:{title:'Horario del salón',hint:'Configure el horario de cada día. Sugerencia: 09:00–17:00; puede cambiarlo.',closed:'Cerrado'},
+it:{title:'Orari del salone',hint:'Imposta gli orari per ogni giorno. Suggerimento: 09:00–17:00; puoi modificarli.',closed:'Chiuso'},
+nl:{title:'Openingstijden van de salon',hint:'Stel de openingstijden per dag in. Suggestie: 09:00–17:00; u kunt deze wijzigen.',closed:'Gesloten'},
+pt:{title:'Horário do salão',hint:'Defina o horário de cada dia. Sugestão: 09:00–17:00; pode alterá-lo.',closed:'Fechado'},
+el:{title:'Ωράριο σαλονιού',hint:'Ορίστε το ωράριο για κάθε ημέρα. Πρόταση: 09:00–17:00· μπορείτε να το αλλάξετε.',closed:'Κλειστά'},
+tr:{title:'Salon çalışma saatleri',hint:'Her günün çalışma saatlerini ayarlayın. Öneri: 09:00–17:00; değiştirebilirsiniz.',closed:'Kapalı'},
+pl:{title:'Godziny otwarcia salonu',hint:'Ustaw godziny otwarcia na każdy dzień. Propozycja: 09:00–17:00; możesz je zmienić.',closed:'Zamknięte'},
+cs:{title:'Otevírací doba salonu',hint:'Nastavte otevírací dobu pro každý den. Návrh: 09:00–17:00; můžete ji změnit.',closed:'Zavřeno'},
+sv:{title:'Salongens öppettider',hint:'Ange öppettider för varje dag. Förslag: 09:00–17:00; du kan ändra dem.',closed:'Stängt'},
+no:{title:'Salongens åpningstider',hint:'Angi åpningstidene for hver dag. Forslag: 09:00–17:00; du kan endre dem.',closed:'Stengt'},
+da:{title:'Salonens åbningstider',hint:'Indstil åbningstider for hver dag. Forslag: 09:00–17:00; du kan ændre dem.',closed:'Lukket'},
+hr:{title:'Radno vrijeme salona',hint:'Podesite radno vrijeme za svaki dan. Prijedlog je 09:00–17:00; slobodno promijenite.',closed:'Zatvoreno'},
+bs:{title:'Radno vrijeme salona',hint:'Podesite radno vrijeme za svaki dan. Prijedlog je 09:00–17:00; slobodno promijenite.',closed:'Zatvoreno'},
+cnr:{title:'Radno vrijeme salona',hint:'Podesite radno vrijeme za svaki dan. Predlog je 09:00–17:00; slobodno promijenite.',closed:'Zatvoreno'},
+sl:{title:'Delovni čas salona',hint:'Nastavite delovni čas za vsak dan. Predlog: 09:00–17:00; lahko ga spremenite.',closed:'Zaprto'},
+mk:{title:'Работно време на салонот',hint:'Поставете работно време за секој ден. Предлог: 09:00–17:00; можете да го промените.',closed:'Затворено'},
+zh:{title:'美容院营业时间',hint:'设置每一天的营业时间。建议时间为 09:00–17:00，您可以自行修改。',closed:'休息'}
+};
+const hourLocales={sr:'sr-RS',en:'en-GB',de:'de-DE',fr:'fr-FR',es:'es-ES',it:'it-IT',nl:'nl-NL',pt:'pt-PT',el:'el-GR',tr:'tr-TR',pl:'pl-PL',cs:'cs-CZ',sv:'sv-SE',no:'nb-NO',da:'da-DK',hr:'hr-HR',bs:'bs-BA',cnr:'sr-ME',sl:'sl-SI',mk:'mk-MK',zh:'zh-CN'};
+function translateWorkingHours(){
+ const t=hoursLanguageText[language]||hoursLanguageText.en;
+ if($('hoursTitle'))$('hoursTitle').textContent=t.title;
+ if($('hoursHint'))$('hoursHint').textContent=t.hint;
+ const locale=hourLocales[language]||'en-GB';
+ for(let day=0;day<7;day++){
+  const date=new Date(Date.UTC(2024,0,7+day));
+  const label=document.querySelector('#hoursGrid .hour-row:nth-child('+(day+1)+') b');
+  if(label)label.textContent=new Intl.DateTimeFormat(locale,{weekday:'long',timeZone:'UTC'}).format(date);
+  const closed=document.querySelector('#closed-'+day+' + span');
+  if(closed)closed.textContent=t.closed;
+ }
+}
 function translate(){
  document.documentElement.lang=language==='zh'?'zh-CN':language;
+ translateWorkingHours();
  const h=homeText[language]||homeText.en;
  const homeMap={homeIntro:'intro',homeTagline:'tagline',homePromiseTitle:'promise',homePromiseCopy:'copy',homeBenefit1Title:'b1',homeBenefit1Copy:'c1',homeBenefit2Title:'b2',homeBenefit2Copy:'c2',homeBenefit3Title:'b3',homeBenefit3Copy:'c3',homeAudience:'audience',homeBook:'book',homeOwner:'owner'};
  Object.entries(homeMap).forEach(([id,key])=>{if($(id))$(id).textContent=h[key]||homeText.en[key]});
