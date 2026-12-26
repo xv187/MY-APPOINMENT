@@ -298,7 +298,7 @@ function applyCountryDefaults(selected,context='owner'){
 function restoreOwnerCountry(email){
  const normalized=normalizedEmail(email);let draft=null;
  if(normalized)try{draft=JSON.parse(localStorage.getItem(pendingKey(normalized))||'null')}catch(e){}
- if(!draft){const latest=normalizedEmail(localStorage.getItem(PENDING_LATEST_KEY));if(latest)try{draft=JSON.parse(localStorage.getItem(pendingKey(latest))||'null')}catch(e){}}
+ if(!draft&&!normalized){const latest=normalizedEmail(localStorage.getItem(PENDING_LATEST_KEY));if(latest)try{draft=JSON.parse(localStorage.getItem(pendingKey(latest))||'null')}catch(e){}}
  const country=draft?.country||localStorage.getItem('myAppointmentOwnerCountry')||localStorage.getItem('myAppointmentSelectedCountry')||'RS';
  if(countryConfig[country]){
   $('country').value=country;localStorage.setItem('myAppointmentOwnerCountry',country);
