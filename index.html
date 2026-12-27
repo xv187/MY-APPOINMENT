@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#8b949e">
 <title>MY APPOINTMENT — Beauty Salon Booking</title>
 <style>
-:root{--gold:#929ba5;--gold-dark:#56616d;--cream:#f7f8fa;--ink:#252a30;--muted:#68727d;--line:#dce1e6;--soft:#eef1f4}
+:root{--gold:#3568e8;--gold-dark:#172b55;--cream:#f5f7fc;--ink:#172033;--muted:#66748b;--line:#dce3ef;--soft:#edf2ff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 header{max-width:1120px;margin:auto;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -59,6 +59,34 @@ footer{text-align:center;color:#818b96;font-size:12px;padding:0 15px 25px}
 .home-foot{margin:24px auto 0;color:var(--muted);font-size:12px;letter-spacing:.03em}.home-promise{max-width:760px;margin:24px auto 0;text-align:center}.home-positioning{color:var(--gold-dark);font:600 clamp(21px,4.5vw,29px)/1.2 Georgia,serif;margin:0 auto 12px;letter-spacing:.01em}.home-promise h2{font:500 clamp(23px,4vw,30px)/1.2 Georgia,serif;color:var(--gold-dark);margin:0 0 9px}.home-promise>p{color:var(--muted);max-width:620px;margin:0 auto 18px}.home-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:left}.home-benefit{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px}.home-benefit strong{display:block;color:var(--gold-dark);font:500 18px/1.25 Georgia,serif;margin-bottom:7px}.home-benefit span{display:block;color:var(--muted);font-size:13px}.home-audience{margin:17px auto 0;color:var(--gold-dark);font-size:13px;font-weight:650;letter-spacing:.03em}
 @media(max-width:650px){.home-benefits{grid-template-columns:1fr}.home-benefit{padding:14px}}@media(max-width:520px){.home-actions{grid-template-columns:1fr}.home-panel{padding:26px 18px}.home-hero{margin-top:18px}.topnav .home-language{flex:1;width:100%}}
 
+body{background:radial-gradient(ellipse at 50% -15%,#e8efff 0,transparent 48%),var(--cream);color:var(--ink)}
+header{max-width:1240px;padding:20px 24px;border-bottom:1px solid #e4e9f2}
+.brand{color:var(--gold-dark);letter-spacing:.08em}.brand small{color:var(--muted);letter-spacing:.12em}
+main{max-width:880px}
+.home-panel{background:linear-gradient(145deg,#fff 0%,#f0f5ff 100%);border-color:#dce6fa;border-radius:28px;box-shadow:0 24px 70px #1a356a14}
+.home-mark{background:#fff;border-color:#b9cdfc;color:var(--gold);box-shadow:0 8px 25px #244b9712}
+.home-mark:after{border-color:#91aef4}
+.home-kicker,.eyebrow{color:var(--gold);letter-spacing:.16em}
+.home-title,h1{color:var(--gold-dark)}
+.home-title{letter-spacing:-.025em}
+.home-positioning{color:var(--gold-dark)}
+.home-benefit{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px #1a356a08}
+.card{border-color:#e1e7f1;border-radius:22px;padding:clamp(20px,4vw,32px);box-shadow:0 16px 42px #1a356a0d}
+h2{color:var(--gold-dark)}
+select,input{border-color:#d5deed;border-radius:12px;transition:border-color .18s,box-shadow .18s}
+select:focus,input:focus{outline:0;border-color:#7f9df0;box-shadow:0 0 0 4px #3568e81a}
+.btn{border-radius:12px;transition:background .18s,transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-1px)}
+.primary{background:linear-gradient(135deg,#4778ef,#2859d3);box-shadow:0 8px 18px #3568e82b}
+.primary:hover{background:linear-gradient(135deg,#3568e8,#204bb8);box-shadow:0 10px 22px #3568e83a}
+.secondary{background:#f6f8fc;color:var(--gold-dark);border-color:#dce3ef}
+.step{gap:9px}.dot{width:10px;height:10px;background:#d9e1ef}.dot.active{background:var(--gold);box-shadow:0 0 0 4px #3568e81b}
+.service,.hour-row,.result-row{border-color:#e0e7f1;background:#fbfcff;border-radius:14px}
+.notice{border:1px solid #dce5f5}
+.summary{background:#f7f9fd;border-color:#dce5f5}
+.slot{border-color:#d5deed}.slot.selected{background:var(--gold);border-color:var(--gold)}
+footer{color:#75829a}
+@media(max-width:600px){header{padding:16px}.home-panel{border-radius:22px}.card{border-radius:18px}}
 </style>
 </head>
 <body>
@@ -144,14 +172,14 @@ footer{text-align:center;color:#818b96;font-size:12px;padding:0 15px 25px}
 </section>
 
 <section class="card hidden" id="authPanel">
-  <div class="field"><label for="authCountry">Država / Country</label><select id="authCountry" aria-label="Country / Država" disabled></select></div>
+  <div class="field"><label for="authCountry" data-i18n="country">Država</label><select id="authCountry" aria-label="Country / Država"></select></div>
   <div class="field"><label for="authLanguage">Jezik / Language</label><select id="authLanguage" aria-label="Jezik / Language"></select></div>
-  <h2 id="authTitle">Potvrdite imejl adresu</h2>
-  <p class="hint" id="authMessage">Proverite imejl, potvrdite nalog, a zatim se prijavite da završite registraciju salona.</p>
+  <h2 id="authTitle">Potvrdite e-mail adresu</h2>
+  <p class="hint" id="authMessage">Proverite e-mail, potvrdite nalog, a zatim se prijavite da završite registraciju salona.</p>
   <div class="field"><label for="loginEmail" id="loginEmailLabel">Imejl adresa</label><input id="loginEmail" type="email" autocomplete="email"></div>
   <div class="field"><label for="loginPassword" id="loginPasswordLabel">Lozinka</label><input id="loginPassword" type="password" autocomplete="current-password"></div>
   <div class="actions"><button class="btn primary" id="loginFinish" type="button">Prijavi se i završi registraciju</button></div>
-  <div class="actions"><button class="btn secondary" id="resendConfirmation" type="button">Pošalji ponovo imejl za potvrdu</button><button class="btn secondary" id="resetOwnerPassword" type="button">Zaboravljena lozinka?</button></div>
+  <div class="actions"><button class="btn secondary" id="resendConfirmation" type="button">Pošalji ponovo e-mail za potvrdu</button><button class="btn secondary" id="resetOwnerPassword" type="button">Zaboravljena lozinka?</button></div>
   <div class="actions"><button class="btn secondary" id="newOwnerRegistration" type="button">Registruj drugog vlasnika</button></div>
   <div class="notice" id="authNotice" role="status" aria-live="polite"></div>
 </section>
@@ -183,7 +211,8 @@ footer{text-align:center;color:#818b96;font-size:12px;padding:0 15px 25px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.min.js"></script>
 <script>
 const translations={
-sr:{languageLabel:'Jezik',eyebrow:'ZA VLASNIKE SALONA',title:'Registrujte svoj salon',intro:'Unesite osnovne podatke kako bi mušterije mogle da pronađu vaš salon i zakažu uslugu.',account:'Kreirajte nalog vlasnika',accountHint:'Ovi podaci pripadaju osobi koja upravlja salonom.',country:'Država',owner:'Ime i prezime vlasnika',email:'Imejl adresa',password:'Lozinka',next:'Dalje →',salon:'Podaci o salonu',salonHint:'Unesite osnovne informacije o svom poslovanju.',salonName:'Naziv salona',type:'Vrsta delatnosti',hair:'Frizerski salon',beauty:'Kozmetički salon',nail:'Salon za nokte i manikir',barber:'Berbernica',massage:'Masaža',other:'Ostalo',city:'Grad',address:'Adresa',phone:'Broj telefona (nije obavezno)',currency:'Valuta',back:'← Nazad',services:'Dodajte usluge',servicesHint:'Unesite usluge koje nudite, njihove cene i trajanje. Kasnije ih možete menjati.',addService:'＋ Dodaj još jednu uslugu',save:'Sačuvaj podatke',serviceName:'Naziv usluge',price:'Cena',duration:'Trajanje (minuti)',remove:'Ukloni',footer:'Jednostavno podešavanje. Više vremena za vaše mušterije.',required:'Unesite ime i prezime, ispravnu imejl adresu i lozinku od najmanje 8 znakova.',salonRequired:'Unesite naziv salona i grad.',serviceRequired:'Za svaku uslugu unesite naziv, ispravnu cenu i trajanje.',saved:'Probni podaci su sačuvani samo u ovom pregledaču. NISU poslati na server niti u Supabase.',summary:'Pregled unetih probnih podataka',ownerLabel:'Vlasnik',salonLabel:'Salon',location:'Lokacija',servicesLabel:'Usluge'},
+sr:{languageLabel:'Jezik',eyebrow:'ZA VLASNIKE SALONA',title:'Registrujte svoj salon',intro:'Unesite osnovne podatke kako bi klijenti mogli da pronađu vaš salon i zakažu uslugu.',account:'Kreirajte nalog vlasnika',accountHint:'Ove podatke koristi osoba koja upravlja salonom.',country:'Država',owner:'Ime i prezime vlasnika',email:'E-mail adresa',password:'Lozinka',next:'Dalje →',salon:'Podaci o salonu',salonHint:'Unesite osnovne informacije o svom poslovanju.',salonName:'Naziv salona',type:'Vrsta delatnosti',hair:'Frizerski salon',beauty:'Kozmetički salon',nail:'Salon za nokte i manikir',barber:'Berbernica',massage:'Masaža',other:'Ostalo',city:'Grad',address:'Adresa',phone:'Broj telefona (nije obavezno)',currency:'Valuta',back:'← Nazad',services:'Dodajte usluge',servicesHint:'Unesite usluge koje nudite, njihove cene i trajanje. Možete ih izmeniti kasnije.',addService:'＋ Dodaj još jednu uslugu',save:'Sačuvaj podatke',serviceName:'Naziv usluge',price:'Cena',duration:'Trajanje (minuti)',remove:'Ukloni',footer:'Jednostavno podešavanje. Više vremena za vaše klijente.',required:'Unesite ime i prezime, važeću e-mail adresu i lozinku od najmanje 8 znakova.',salonRequired:'Unesite naziv salona i grad.',serviceRequired:'Za svaku uslugu unesite naziv, važeću cenu i trajanje.',saved:'Probni podaci sačuvani su samo u ovom pregledaču. Nisu poslati na server niti u Supabase.',summary:'Pregled probnih podataka',ownerLabel:'Vlasnik',salonLabel:'Salon',location:'Lokacija',servicesLabel:'Usluge'},
+en:{languageLabel:'Language',eyebrow:'FOR SALON OWNERS',title:'Register your salon',intro:'Enter your details so customers can find your salon and book services.',account:'Create owner account',accountHint:'These details belong to the person managing the salon.',country:'Country',owner:'Owner full name',email:'Email address',password:'Password',next:'Next →',salon:'Salon details',salonHint:'Enter basic information about your business.',salonName:'Salon name',type:'Business type',hair:'Hair salon',beauty:'Beauty salon',nail:'Nail salon',barber:'Barber shop',massage:'Massage',other:'Other',city:'City',address:'Address',phone:'Phone number (optional)',currency:'Currency',back:'← Back',services:'Add services',servicesHint:'Enter your services, prices and duration. You can edit them later.',addService:'＋ Add another service',save:'Save details',serviceName:'Service name',price:'Price',duration:'Duration (minutes)',remove:'Remove',footer:'Simple setup. More time for your customers.',required:'Enter your name, a valid email and a password of at least 8 characters.',salonRequired:'Enter your salon name and city.',serviceRequired:'Enter a name, valid price and duration for each service.',saved:'Demo details are saved only in this browser. They have NOT been sent to a server or Supabase.',summary:'Demo details summary',ownerLabel:'Owner',salonLabel:'Salon',location:'Location',servicesLabel:'Services'},
 en:{languageLabel:'Language',eyebrow:'FOR SALON OWNERS',title:'Register your salon',intro:'Enter your details so customers can find your salon and book services.',account:'Create owner account',accountHint:'These details belong to the person managing the salon.',country:'Country',owner:'Owner full name',email:'Email address',password:'Password',next:'Next →',salon:'Salon details',salonHint:'Enter basic information about your business.',salonName:'Salon name',type:'Business type',hair:'Hair salon',beauty:'Beauty salon',nail:'Nail salon',barber:'Barber shop',massage:'Massage',other:'Other',city:'City',address:'Address',phone:'Phone number (optional)',currency:'Currency',back:'← Back',services:'Add services',servicesHint:'Enter your services, prices and duration. You can edit them later.',addService:'＋ Add another service',save:'Save details',serviceName:'Service name',price:'Price',duration:'Duration (minutes)',remove:'Remove',footer:'Simple setup. More time for your customers.',required:'Enter your name, a valid email and a password of at least 8 characters.',salonRequired:'Enter your salon name and city.',serviceRequired:'Enter a name, valid price and duration for each service.',saved:'Demo details are saved only in this browser. They have NOT been sent to a server or Supabase.',summary:'Demo details summary',ownerLabel:'Owner',salonLabel:'Salon',location:'Location',servicesLabel:'Services'},
 de:{eyebrow:'FÜR SALONINHABER',title:'Salon registrieren',intro:'Geben Sie Ihre Daten ein, damit Kunden Ihren Salon finden und Termine buchen können.',account:'Inhaberkonto erstellen',accountHint:'Diese Angaben gehören der Person, die den Salon verwaltet.',country:'Land',owner:'Vor- und Nachname',email:'E-Mail-Adresse',password:'Passwort',next:'Weiter →',salon:'Angaben zum Salon',salonHint:'Geben Sie grundlegende Informationen zu Ihrem Geschäft ein.',salonName:'Salonname',type:'Geschäftsart',hair:'Friseursalon',beauty:'Kosmetiksalon',nail:'Nagelstudio',barber:'Barbershop',massage:'Massage',other:'Sonstiges',city:'Stadt',address:'Adresse',phone:'Telefon (optional)',currency:'Währung',back:'← Zurück',services:'Leistungen hinzufügen',servicesHint:'Geben Sie Leistungen, Preise und Dauer ein. Sie können diese später ändern.',addService:'＋ Weitere Leistung',save:'Angaben speichern',serviceName:'Name der Leistung',price:'Preis',duration:'Dauer (Minuten)',remove:'Entfernen',footer:'Einfach eingerichtet. Mehr Zeit für Ihre Kunden.',required:'Bitte Name, gültige E-Mail und Passwort mit mindestens 8 Zeichen eingeben.',salonRequired:'Bitte Salonname und Stadt eingeben.',serviceRequired:'Bitte Name, gültigen Preis und Dauer für jede Leistung eingeben.',saved:'Demodaten wurden nur in diesem Browser gespeichert. Sie wurden NICHT an einen Server oder Supabase gesendet.',summary:'Übersicht der Demodaten',ownerLabel:'Inhaber',salonLabel:'Salon',location:'Standort',servicesLabel:'Leistungen'},
 fr:{eyebrow:'POUR LES PROPRIÉTAIRES',title:'Inscrire votre salon',intro:'Saisissez vos informations pour que les clients puissent trouver votre salon et réserver.',account:'Créer le compte propriétaire',accountHint:'Ces informations concernent la personne qui gère le salon.',country:'Pays',owner:'Nom complet',email:'Adresse e-mail',password:'Mot de passe',next:'Suivant →',salon:'Informations sur le salon',salonHint:'Saisissez les informations de base de votre activité.',salonName:'Nom du salon',type:'Type d’établissement',hair:'Salon de coiffure',beauty:'Institut de beauté',nail:'Salon de manucure',barber:'Barbier',massage:'Massage',other:'Autre',city:'Ville',address:'Adresse',phone:'Téléphone (facultatif)',currency:'Devise',back:'← Retour',services:'Ajouter des prestations',servicesHint:'Indiquez vos prestations, leurs prix et leur durée. Vous pourrez les modifier plus tard.',addService:'＋ Ajouter une prestation',save:'Enregistrer',serviceName:'Nom de la prestation',price:'Prix',duration:'Durée (minutes)',remove:'Supprimer',footer:'Configuration simple. Plus de temps pour vos clients.',required:'Saisissez votre nom, un e-mail valide et un mot de passe de 8 caractères minimum.',salonRequired:'Saisissez le nom du salon et la ville.',serviceRequired:'Saisissez un nom, un prix valide et une durée pour chaque prestation.',saved:'Les données de démonstration sont enregistrées uniquement dans ce navigateur. Elles ne sont PAS envoyées à un serveur ou à Supabase.',summary:'Résumé des données de démonstration',ownerLabel:'Propriétaire',salonLabel:'Salon',location:'Lieu',servicesLabel:'Prestations'},
@@ -212,7 +241,7 @@ zh:Object.fromEntries([
 ]),
 };
 const homeText={
-sr:{intro:'Pronađite salon lepote ili jednostavno upravljajte svojim terminima. Rezervacija za mušterije je brza i bez registracije.',book:'Zakaži termin',owner:'Za vlasnike salona',tagline:'Jednostavno zakazivanje. Više vremena za ono što je važno.',promise:'Svaki salon zaslužuje svoj digitalni prostor.',copy:'MY APPOINTMENT je jednostavna platforma za salone lepote svih veličina — od malih porodičnih salona do velikih beauty timova.',b1:'Vaš salon. Vaša pravila.',c1:'Svaki vlasnik registruje svoj salon i samostalno upravlja svojim podacima, uslugama, cenama i radnim vremenom.',b2:'Jednostavno za vlasnike.',c2:'Bez komplikovanog podešavanja i razvoja sopstvenog sistema. Sve važno nalazi se na jednom mestu.',b3:'Lako za mušterije.',c3:'Mušterije biraju salon, uslugu, datum i slobodan termin — bez registracije i bez imejl adrese.',audience:'Za frizerske, kozmetičke, nail, barber i druge beauty salone.'},
+sr:{intro:'Pronađite salon lepote i zakažite termin ili upravljajte svojim salonom na jednom mestu.',book:'Zakažite termin',owner:'Za vlasnike salona',tagline:'Jednostavno zakazivanje. Više vremena za vaše klijente.',promise:'Svaki salon zaslužuje svoj digitalni prostor.',copy:'MY APPOINTMENT je jednostavna platforma za salone lepote svih veličina — od malih samostalnih salona do većih timova.',b1:'Vaš salon. Vaša pravila.',c1:'Svaki vlasnik registruje svoj salon i samostalno upravlja podacima, uslugama, cenama i radnim vremenom.',b2:'Jednostavno za vlasnike.',c2:'Bez komplikovanog podešavanja i razvoja sopstvenog sistema. Sve važno nalazi se na jednom mestu.',b3:'Jednostavno za klijente.',c3:'Klijenti biraju salon, uslugu, datum i slobodan termin — bez registracije i e-mail adrese.',audience:'Za frizerske i kozmetičke salone, salone za manikir i druge salone lepote.'},
 en:{intro:'Discover beauty salons or manage your appointments with ease. Customers can book quickly without creating an account.',book:'Book an appointment',owner:'For salon owners',tagline:'Simple booking. More time for what matters.',promise:'Every salon deserves its own digital space.',copy:'MY APPOINTMENT is a simple platform for beauty businesses of every size — from independent studios to larger salon teams.',b1:'Your salon. Your way.',c1:'Every owner registers their own salon and manages its details, services, prices and opening hours.',b2:'Simple for owners.',c2:'No complicated setup or need to build your own system. Everything important is in one place.',b3:'Easy for customers.',c3:'Customers choose a salon, service, date and available time — with no registration or email address.',audience:'For hair, beauty, nail, barber and other beauty salons.'},
 de:{intro:'Entdecken Sie Schönheitssalons oder verwalten Sie Ihre Termine ganz einfach. Kunden buchen schnell und ohne Registrierung.',book:'Termin buchen',owner:'Für Saloninhaber',tagline:'Einfach buchen. Mehr Zeit für das Wesentliche.',promise:'Jeder Salon verdient seinen eigenen digitalen Raum.',copy:'MY APPOINTMENT ist eine einfache Plattform für Schönheitssalons jeder Größe — vom kleinen Studio bis zum großen Team.',b1:'Ihr Salon. Ihre Entscheidung.',c1:'Jeder Inhaber registriert seinen eigenen Salon und verwaltet Angaben, Leistungen, Preise und Öffnungszeiten.',b2:'Einfach für Inhaber.',c2:'Keine komplizierte Einrichtung und kein eigenes Buchungssystem nötig. Alles Wichtige an einem Ort.',b3:'Einfach für Kunden.',c3:'Kunden wählen Salon, Leistung, Datum und freie Uhrzeit — ohne Registrierung und E-Mail-Adresse.',audience:'Für Friseur-, Kosmetik-, Nagel-, Barber- und andere Beauty-Salons.'},
 fr:{intro:'Découvrez des salons de beauté ou gérez vos rendez-vous facilement. Les clients réservent sans créer de compte.',book:'Prendre rendez-vous',owner:'Pour les salons',tagline:'Réservation simple. Plus de temps pour l’essentiel.',promise:'Chaque salon mérite son propre espace numérique.',copy:'MY APPOINTMENT est une plateforme simple pour les salons de toutes tailles, des petits studios aux grandes équipes.',b1:'Votre salon. Vos choix.',c1:'Chaque propriétaire inscrit son salon et gère ses informations, prestations, prix et horaires.',b2:'Simple pour les propriétaires.',c2:'Aucune configuration compliquée ni système à développer. Tout est au même endroit.',b3:'Facile pour les clients.',c3:'Les clients choisissent un salon, une prestation, une date et un créneau — sans inscription ni e-mail.',audience:'Pour les salons de coiffure, beauté, manucure, barbier et autres.'},
@@ -237,6 +266,19 @@ zh:{intro:'查找美容沙龙，或轻松管理您的预约。顾客无需注册
 const countryConfig={
 RS:{lang:'sr',currency:'RSD'},DE:{lang:'de',currency:'EUR'},FR:{lang:'fr',currency:'EUR'},IT:{lang:'it',currency:'EUR'},ES:{lang:'es',currency:'EUR'},GB:{lang:'en',currency:'GBP'},US:{lang:'en',currency:'USD'},AT:{lang:'de',currency:'EUR'},CH:{lang:'de',currency:'CHF'},HR:{lang:'hr',currency:'EUR'},BA:{lang:'bs',currency:'BAM'},ME:{lang:'cnr',currency:'EUR'},SI:{lang:'sl',currency:'EUR'},MK:{lang:'mk',currency:'MKD'},NL:{lang:'nl',currency:'EUR'},BE:{lang:'nl',currency:'EUR'},PT:{lang:'pt',currency:'EUR'},GR:{lang:'el',currency:'EUR'},TR:{lang:'tr',currency:'TRY'},PL:{lang:'pl',currency:'PLN'},CZ:{lang:'cs',currency:'CZK'},SE:{lang:'sv',currency:'SEK'},NO:{lang:'no',currency:'NOK'},DK:{lang:'da',currency:'DKK'},AU:{lang:'en',currency:'AUD'},CA:{lang:'en',currency:'CAD'},CN:{lang:'zh',currency:'CNY'}
 };
+const homePositioningText={
+ sr:'Vaš salon. Vaš digitalni prostor.',en:'Your salon. Your digital space.',
+ de:'Ihr Salon. Ihr digitaler Raum.',fr:'Votre salon. Votre espace numérique.',
+ es:'Tu salón. Tu espacio digital.',it:'Il tuo salone. Il tuo spazio digitale.',
+ nl:'Uw salon. Uw digitale ruimte.',pt:'O seu salão. O seu espaço digital.',
+ el:'Το σαλόνι σας. Ο ψηφιακός σας χώρος.',tr:'Salonunuz. Dijital alanınız.',
+ pl:'Twój salon. Twoja cyfrowa przestrzeń.',cs:'Váš salon. Váš digitální prostor.',
+ sv:'Din salong. Ditt digitala utrymme.',no:'Din salong. Ditt digitale rom.',
+ da:'Din salon. Dit digitale rum.',hr:'Vaš salon. Vaš digitalni prostor.',
+ bs:'Vaš salon. Vaš digitalni prostor.',cnr:'Vaš salon. Vaš digitalni prostor.',
+ sl:'Vaš salon. Vaš digitalni prostor.',mk:'Вашиот салон. Вашиот дигитален простор.',
+ zh:'您的沙龙，您的数字空间。'
+};
 let language=(localStorage.getItem('myAppointmentOwnerLanguage')||localStorage.getItem('myAppointmentSelectedLanguage')||'sr'),customerLanguage=(localStorage.getItem('myAppointmentCustomerLanguage')||'en'),serviceCount=0;
 if(!['sr','en','de','fr','es','it','nl','pt','el','tr','pl','cs','sv','no','da','hr','bs','cnr','sl','mk','zh'].includes(language)) language='sr';
 const $=id=>document.getElementById(id);
@@ -246,7 +288,14 @@ const SUPABASE_PUBLISHABLE_KEY="sb_publishable_aNONRj94Cyr5OD0uPPe_HQ_dpqyiu_D";
 const PENDING_KEY_PREFIX="myAppointmentPendingSetup:";
 const PENDING_LATEST_KEY="myAppointmentPendingSetupLatestEmail";
 const LEGACY_PENDING_KEY="myAppointmentPendingSetup";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const db=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY)||null;
+function requireDatabase(){
+ if(!db){
+  const locale=$('customerPanel')&&!$('customerPanel').classList.contains('hidden')?customerLanguage:language;
+  throw new Error(databaseUnavailableText[locale]||databaseUnavailableText.en);
+ }
+ return db;
+}
 function normalizedEmail(email){return String(email||'').trim().toLowerCase()}
 function pendingKey(email){return PENDING_KEY_PREFIX+encodeURIComponent(normalizedEmail(email))}
 function storePending(draft){
@@ -257,6 +306,19 @@ function storePending(draft){
   localStorage.setItem(pendingKey(email),JSON.stringify(draft));
   localStorage.setItem(PENDING_LATEST_KEY,email);
 }
+function savePendingOwnerPreferences(){
+ const email=normalizedEmail($('loginEmail').value||$('email').value);
+ if(!email) return;
+ let draft;
+ try{draft=JSON.parse(localStorage.getItem(pendingKey(email))||'null')}catch(error){console.error('Could not read pending registration:',error);return}
+ if(!draft) return;
+ const country=$('country').value,currency=$('currency').value;
+ if(draft.salonId&&(draft.country!==country||draft.currency!==currency))draft.salonNeedsUpdate=true;
+ draft.country=country;
+ draft.language=language;
+ draft.currency=currency;
+ storePending(draft);
+}
 function removePending(email){
   const normalized=normalizedEmail(email);
   localStorage.removeItem(pendingKey(normalized));
@@ -264,7 +326,8 @@ function removePending(email){
     localStorage.removeItem(PENDING_LATEST_KEY);
   }
 }
-function tr(key){return translations[language]?.[key]||translations.en[key]||translations.sr[key]||key}
+const languageLabels={de:'Sprache',fr:'Langue',es:'Idioma',it:'Lingua',nl:'Taal',pt:'Idioma',el:'Γλώσσα',tr:'Dil',pl:'Język',cs:'Jazyk',sv:'Språk',no:'Språk',da:'Sprog',hr:'Jezik',bs:'Jezik',cnr:'Jezik',sl:'Jezik',mk:'Јазик',zh:'语言'};
+function tr(key){return key==='languageLabel'?(languageLabels[language]||translations[language]?.languageLabel||translations.en.languageLabel):translations[language]?.[key]||translations.en[key]||translations.sr[key]||key}
 const hoursLanguageText={
 sr:{title:'Radno vreme salona',hint:'Podesite radno vreme za svaki dan. Predlog je 09:00–17:00; slobodno promenite.',closed:'Zatvoreno'},
 en:{title:'Salon opening hours',hint:'Set opening hours for each day. Suggested hours: 09:00–17:00; you can change them.',closed:'Closed'},
@@ -306,8 +369,13 @@ function translate(){
  document.documentElement.lang=language==='zh'?'zh-CN':language;
  translateWorkingHours();
  const h=homeText[language]||homeText.en;
+ $('homePositioning').textContent=homePositioningText[language]||homePositioningText.en;
  const homeMap={homeIntro:'intro',homeTagline:'tagline',homePromiseTitle:'promise',homePromiseCopy:'copy',homeBenefit1Title:'b1',homeBenefit1Copy:'c1',homeBenefit2Title:'b2',homeBenefit2Copy:'c2',homeBenefit3Title:'b3',homeBenefit3Copy:'c3',homeAudience:'audience',homeBook:'book',homeOwner:'owner'};
  Object.entries(homeMap).forEach(([id,key])=>{if($(id))$(id).textContent=h[key]||homeText.en[key]});
+ const ownerBookingText=bookingText[language]||bookingText.en;
+ $('navBook').textContent=ownerBookingText.navBook;
+ $('navOwner').textContent=ownerBookingText.navOwner;
+ $('navLogin').textContent=ownerBookingText.navLogin;
  if($('homeLanguage'))$('homeLanguage').value=language;
 
  if(typeof translateBookingUI==='function'&&$('bookingLanguage')) translateBookingUI();
@@ -316,11 +384,13 @@ function translate(){
  if($('loginPasswordLabel')) $('loginPasswordLabel').textContent=translations[language]?.password||translations.en.password;
  if($('newOwnerRegistration')) $('newOwnerRegistration').textContent=authText('newOwner');
  document.querySelectorAll('.service').forEach(updateServiceLabels);
- let countryNames;
- try{countryNames=new Intl.DisplayNames(['en'],{type:'region'});}catch(e){countryNames=new Intl.DisplayNames(['en'],{type:'region'});}
- document.querySelectorAll('#country option, #bookingCountry option, #authCountry option').forEach(option=>{
-   if(option.value) option.textContent=countryNames.of(option.value)||option.textContent;
- });
+ if(typeof Intl.DisplayNames==='function'){
+  let countryNames;
+  try{countryNames=new Intl.DisplayNames([hourLocales[language]||'en'],{type:'region'});}catch(e){countryNames=new Intl.DisplayNames(['en'],{type:'region'});}
+  document.querySelectorAll('#country option, #bookingCountry option, #authCountry option').forEach(option=>{
+    if(option.value) option.textContent=countryNames.of(option.value)||option.textContent;
+  });
+ }
 }
 function syncCountrySelectors(selected,ids=['country','bookingCountry','authCountry']){
  const country=selected||localStorage.getItem('myAppointmentSelectedCountry')||'RS';
@@ -332,6 +402,7 @@ function applyCountryDefaults(selected,context='owner'){
   $('country').value=country;if($('authCountry'))$('authCountry').value=country;localStorage.setItem('myAppointmentOwnerCountry',country);localStorage.setItem('myAppointmentSelectedCountry',country);
   if($('currency'))$('currency').value=cfg.currency;
   language=cfg.lang;localStorage.setItem('myAppointmentOwnerLanguage',language);localStorage.setItem('myAppointmentSelectedLanguage',language);syncLanguageSelectors();translate();
+ savePendingOwnerPreferences();
   if(!$('authPanel').classList.contains('hidden'))showAuthPanel();
  }else{
   $('bookingCountry').value=country;localStorage.setItem('myAppointmentCustomerCountry',country);
@@ -361,11 +432,12 @@ function syncLanguageSelectors(){
 function countryChanged(){applyCountryDefaults($('country').value,'owner');}
 function customerCountryChanged(){applyCountryDefaults($('bookingCountry').value,'customer');}
 $('country').addEventListener('change',countryChanged);
+$('authCountry').addEventListener('change',()=>applyCountryDefaults($('authCountry').value,'owner'));
 $('bookingCountry').addEventListener('change',customerCountryChanged);
 function setManualLanguage(next){
  language=translations[next]?next:'en';
  localStorage.setItem('myAppointmentOwnerLanguage',language);localStorage.setItem('myAppointmentSelectedLanguage',language);
- syncLanguageSelectors();translate();
+ syncLanguageSelectors();translate();savePendingOwnerPreferences();
  if(!$('authPanel').classList.contains('hidden'))showAuthPanel();
 }
 function setManualCustomerLanguage(next){
@@ -414,7 +486,7 @@ function authText(key){
   };
   if(key==='newOwner') return newOwnerLabels[language]||newOwnerLabels.en;
   const ui={
-    sr:{title:'Potvrdite imejl adresu',button:'Prijavi se i završi registraciju',resend:'Ponovo pošalji imejl za potvrdu',resetLabel:'Zaboravljena lozinka?',connecting:'Povezivanje…',email:'Imejl adresa',password:'Lozinka',missing:'Unesite imejl adresu i lozinku.',reset:'Unesite imejl adresu. Poslaćemo vam vezu za promenu lozinke.'},
+    sr:{title:'Potvrdite e-mail adresu',button:'Prijavite se i završite registraciju',resend:'Ponovo pošaljite e-mail za potvrdu',resetLabel:'Zaboravili ste lozinku?',connecting:'Povezivanje…',email:'E-mail adresa',password:'Lozinka',missing:'Unesite e-mail adresu i lozinku.',reset:'Unesite e-mail adresu. Poslaćemo vam vezu za promenu lozinke.'},
     en:{title:'Confirm your email address',button:'Sign in and finish registration',resend:'Resend confirmation email',resetLabel:'Forgot password?',connecting:'Connecting…',email:'Email address',password:'Password',missing:'Enter your email address and password.',reset:'Enter your email address. We will send you a password reset link.'},
     de:{title:'Bestätigen Sie Ihre E-Mail-Adresse',button:'Anmelden und Registrierung abschließen',resend:'Bestätigungs-E-Mail erneut senden',resetLabel:'Passwort vergessen?',connecting:'Verbindung wird hergestellt…',email:'E-Mail-Adresse',password:'Passwort',missing:'Geben Sie Ihre E-Mail-Adresse und Ihr Passwort ein.',reset:'Geben Sie Ihre E-Mail-Adresse ein. Wir senden Ihnen einen Link zum Zurücksetzen des Passworts.'},
     fr:{title:'Confirmez votre adresse e-mail',button:'Se connecter et terminer l’inscription',resend:'Renvoyer l’e-mail de confirmation',resetLabel:'Mot de passe oublié ?',connecting:'Connexion…',email:'Adresse e-mail',password:'Mot de passe',missing:'Saisissez votre adresse e-mail et votre mot de passe.',reset:'Saisissez votre adresse e-mail. Nous vous enverrons un lien de réinitialisation.'},
@@ -440,7 +512,7 @@ function authText(key){
   if(['email','password','save'].includes(key)) return translations[language]?.[key]||t[key]||translations.en[key]||key;
   if(t[key]) return t[key];
   const detailed={
-    sr:{message:'Proverite prijemno sanduče i neželjenu poštu, potvrdite adresu, pa se ovde prijavite istim imejlom i lozinkom da biste sačuvali salon i usluge.',pending:'Podaci o salonu nisu pronađeni u ovom pregledaču. Vratite se na registraciju i unesite podatke ponovo.',done:'Salon i usluge uspešno su sačuvani u MY APPOINTMENT bazi.',signIn:'Prijava nije uspela: ',saveError:'Nalog je prijavljen, ali čuvanje salona ili usluga nije završeno: ',recover:'Pronašli smo nedovršenu registraciju za ',recoverEnd:'. Potvrdite imejl adresu ako već niste, pa se prijavite da završite čuvanje salona i usluga.',signupError:'Registracija nije završena: ',signupHelp:' Ako već imate nalog, prijavite se ispod.',https:'Aplikacija još nije otvorena preko javne HTTPS adrese. Prvo je potrebno objaviti aplikaciju na stalnoj internet adresi.',storage:'Pregledač nije dozvolio privremeno čuvanje podataka.',durationRule:' Trajanje mora biti od 5 do 600 minuta, u koracima od 5.',resendSent:'Zahtev za novu potvrdu je poslat. Proverite prijemno sanduče i neželjenu poštu.',resetSent:'Ako nalog postoji, poslali smo vezu za promenu lozinke. Proverite imejl.',recoveryHint:'Koristite isti imejl i lozinku koje ste uneli pri registraciji.'},
+    sr:{message:'Proverite prijemno sanduče i neželjenu poštu. Potvrdite e-mail adresu, pa se ovde prijavite istom adresom i lozinkom da biste sačuvali salon i usluge.',pending:'Podaci o salonu nisu pronađeni u ovom pregledaču. Vratite se na registraciju i ponovo unesite podatke.',done:'Salon i usluge uspešno su sačuvani u bazi MY APPOINTMENT.',signIn:'Prijava nije uspela: ',saveError:'Prijavljeni ste, ali čuvanje salona ili usluga nije završeno: ',recover:'Pronašli smo nedovršenu registraciju za ',recoverEnd:'. Ako već niste, potvrdite e-mail adresu, pa se prijavite da biste završili čuvanje salona i usluga.',signupError:'Registracija nije završena: ',signupHelp:' Ako već imate nalog, prijavite se ispod.',https:'Aplikacija mora biti objavljena na stalnoj javnoj HTTPS adresi da biste se vratili u nju nakon potvrde e-mail adrese.',storage:'Pregledač nije dozvolio privremeno čuvanje podataka.',durationRule:' Trajanje mora biti od 5 do 600 minuta, u koracima od 5.',resendSent:'Zahtev za novu poruku za potvrdu je poslat. Proverite prijemno sanduče i neželjenu poštu.',resetSent:'Ako nalog postoji, poslali smo vezu za promenu lozinke. Proverite e-mail.',recoveryHint:'Koristite istu e-mail adresu i lozinku koje ste uneli prilikom registracije.'},
     en:{message:'Check your inbox and spam folder, confirm the address, then sign in here with the same email and password to save your salon and services.',pending:'No salon details were found in this browser. Return to registration and enter your details again.',done:'Your salon and services have been saved successfully to the MY APPOINTMENT database.',signIn:'Sign-in failed: ',saveError:'You are signed in, but saving the salon or services did not finish: ',recover:'We found an unfinished registration for ',recoverEnd:'. Confirm your email if needed, then sign in to finish saving your salon and services.',signupError:'Registration did not finish: ',signupHelp:' If you already have an account, sign in below.',https:'The app must be published at a permanent public HTTPS address before email confirmation can return to it.',storage:'This browser could not temporarily save the registration.',durationRule:' Duration must be 5–600 minutes in 5-minute steps.',resendSent:'A new confirmation email has been requested. Check your inbox and spam folder.',resetSent:'If the account exists, a password reset link has been sent. Check your email.',recoveryHint:'Use the same email and password you entered during registration.'},
     zh:{message:'请检查收件箱和垃圾邮件文件夹，完成邮箱验证，然后使用相同的电子邮箱和密码在此登录，以保存沙龙和服务信息。',pending:'此浏览器中未找到沙龙资料。请返回注册页面并重新填写。',done:'您的沙龙和服务已成功保存到 MY APPOINTMENT 数据库。',signIn:'登录失败：',saveError:'您已登录，但保存沙龙或服务未能完成：',recover:'我们找到了尚未完成的注册，邮箱为：',recoverEnd:'。请先验证邮箱，然后登录以完成保存。',signupError:'注册未完成：',signupHelp:' 如果您已有账户，请在下方登录。',https:'请先将应用发布到固定的公开 HTTPS 地址，以便邮箱验证后返回应用。',storage:'此浏览器无法临时保存注册资料。',durationRule:' 服务时长必须为 5 至 600 分钟，并且以 5 分钟为间隔。',resendSent:'已请求重新发送验证邮件。请检查收件箱和垃圾邮件文件夹。',resetSent:'如果账户存在，密码重置链接已发送。请检查邮箱。',recoveryHint:'请使用注册时填写的相同电子邮箱和密码。'},
     de:Object.fromEntries(["message","pending","done","signIn","saveError","recover","recoverEnd","signupError","signupHelp","https","storage","durationRule","resendSent","resetSent","recoveryHint"].map((k,i)=>[k,["Prüfen Sie Ihren Posteingang und Spam-Ordner, bestätigen Sie Ihre E-Mail-Adresse und melden Sie sich anschließend hier mit derselben E-Mail-Adresse und demselben Passwort an, um Ihren Salon und Ihre Dienstleistungen zu speichern.","In diesem Browser wurden keine Salondaten gefunden. Kehren Sie zur Registrierung zurück und geben Sie Ihre Daten erneut ein.","Ihr Salon und Ihre Dienstleistungen wurden erfolgreich in der MY APPOINTMENT-Datenbank gespeichert.","Anmeldung fehlgeschlagen: ","Sie sind angemeldet, aber der Salon oder die Dienstleistungen konnten nicht vollständig gespeichert werden: ","Wir haben eine unvollständige Registrierung gefunden für "," . Bestätigen Sie gegebenenfalls Ihre E-Mail-Adresse und melden Sie sich dann an, um das Speichern abzuschließen.","Die Registrierung wurde nicht abgeschlossen: "," Wenn Sie bereits ein Konto haben, melden Sie sich unten an.","Die App muss unter einer dauerhaft öffentlichen HTTPS-Adresse veröffentlicht sein, damit Sie nach der E-Mail-Bestätigung zurückkehren können.","Dieser Browser konnte die Registrierungsdaten nicht vorübergehend speichern.","Die Dauer muss zwischen 5 und 600 Minuten liegen und in 5-Minuten-Schritten angegeben werden.","Eine neue Bestätigungs-E-Mail wurde angefordert. Prüfen Sie Ihren Posteingang und Spam-Ordner.","Falls das Konto existiert, wurde ein Link zum Zurücksetzen des Passworts gesendet. Prüfen Sie Ihre E-Mails.","Verwenden Sie dieselbe E-Mail-Adresse und dasselbe Passwort wie bei der Registrierung."][i]])),
@@ -521,7 +593,7 @@ async function saveRegistrationToSupabase(draft,user){
     if(!user?.id||normalizedEmail(user.email)!==normalizedEmail(draft.email)) throw new Error('Prijavljeni nalog ne odgovara imejlu sačuvane registracije. Prijavite se imejl adresom koju ste koristili pri registraciji.');
     let salonId=draft.salonId;
     if(!salonId){
-      const {data:salon,error}=await db.from('salons').insert({
+      const {data:salon,error}=await requireDatabase().from('salons').insert({
         owner_id:user.id,name:draft.salon,category:draft.type,country:draft.country,
         city:draft.city,address:draft.address||null,phone:draft.phone||null,
         currency:draft.currency,is_active:true,
@@ -530,24 +602,33 @@ async function saveRegistrationToSupabase(draft,user){
       if(error) throw error;
       salonId=salon.id;
       draft.salonId=salonId;
+      draft.salonNeedsUpdate=false;
+      storePending(draft);
+    }
+    if(draft.salonNeedsUpdate){
+      const {error}=await requireDatabase().from('salons')
+        .update({country:draft.country,currency:draft.currency})
+        .eq('id',salonId).eq('owner_id',user.id);
+      if(error) throw error;
+      draft.salonNeedsUpdate=false;
       storePending(draft);
     }
     if(!draft.servicesSaved){
       const rows=draft.services.map(s=>({
         salon_id:salonId,name:s.name,price:Number(s.price),duration_minutes:Number(s.duration)
       }));
-      const {error}=await db.from('services').insert(rows);
+      const {error}=await requireDatabase().from('services').insert(rows);
       if(error) throw error;
       draft.servicesSaved=true;
       storePending(draft);
     }
     if(!draft.hoursSaved){
-      const {data:existingHours,error:hoursCheckError}=await db.from('salon_working_hours').select('id').eq('salon_id',salonId).limit(1);
+      const {data:existingHours,error:hoursCheckError}=await requireDatabase().from('salon_working_hours').select('id').eq('salon_id',salonId).limit(1);
       if(hoursCheckError) throw hoursCheckError;
       if(!existingHours.length){
         const savedHours=Array.isArray(draft.hours)&&draft.hours.length===7?draft.hours:[0,1,2,3,4,5,6].map(day=>({day_of_week:day,is_closed:day===0,open_time:day===0?null:'09:00',close_time:day===0?null:(day===6?'14:00':'17:00')}));
         const rows=savedHours.map(h=>({...h,salon_id:salonId}));
-        const {error:hoursError}=await db.from('salon_working_hours').insert(rows);
+        const {error:hoursError}=await requireDatabase().from('salon_working_hours').insert(rows);
         if(hoursError) throw hoursError;
       }
       draft.hoursSaved=true;storePending(draft);
@@ -586,7 +667,7 @@ $('save').onclick=async()=>{
   const originalLabel=$('save').textContent;
   $('save').textContent=authText('connecting');
   try{
-    const {data,error}=await db.auth.signUp({
+    const {data,error}=await requireDatabase().auth.signUp({
       email:draft.email,password:$('password').value,
       options:{data:{full_name:draft.owner},emailRedirectTo}
     });
@@ -640,7 +721,7 @@ $('loginFinish').onclick=async()=>{
   if(!email||!password){$('authNotice').textContent=authText('missing');$('authNotice').classList.add('show');return;}
   $('loginFinish').disabled=true;
   try{
-    const {data,error}=await db.auth.signInWithPassword({email,password});
+    const {data,error}=await requireDatabase().auth.signInWithPassword({email,password});
     if(error) throw error;
     const draft=JSON.parse(localStorage.getItem(pendingKey(email))||'null');
     if(draft) await saveRegistrationToSupabase(draft,data.user);
@@ -662,7 +743,7 @@ $('resendConfirmation').onclick=async()=>{
   if(!redirectTo){$('authNotice').textContent=authText('https');$('authNotice').classList.add('show');return;}
   $('resendConfirmation').disabled=true;
   try{
-    const {error}=await db.auth.resend({type:'signup',email,options:{emailRedirectTo:redirectTo}});
+    const {error}=await requireDatabase().auth.resend({type:'signup',email,options:{emailRedirectTo:redirectTo}});
     if(error)throw error;
     $('authNotice').textContent=authText('resendSent');$('authNotice').classList.add('show');
   }catch(error){$('authNotice').textContent=authText('signIn')+(error.message||'Unknown error');$('authNotice').classList.add('show');}
@@ -675,7 +756,7 @@ $('resetOwnerPassword').onclick=async()=>{
   if(!redirectTo){$('authNotice').textContent=authText('https');$('authNotice').classList.add('show');return;}
   $('resetOwnerPassword').disabled=true;
   try{
-    const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo});
+    const {error}=await requireDatabase().auth.resetPasswordForEmail(email,{redirectTo});
     if(error)throw error;
     $('authNotice').textContent=authText('resetSent');$('authNotice').classList.add('show');
   }catch(error){$('authNotice').textContent=authText('signIn')+(error.message||'Unknown error');$('authNotice').classList.add('show');}
@@ -686,6 +767,7 @@ $('resetOwnerPassword').onclick=async()=>{
 // has already established a session, finish saving the owner's pending setup.
 (async function migrateAndRestorePendingRegistration(){
   try{
+    if(!db) return;
     const legacy=JSON.parse(localStorage.getItem(LEGACY_PENDING_KEY)||'null');
     if(legacy && legacy.email){
       storePending(legacy);
@@ -698,7 +780,7 @@ $('resetOwnerPassword').onclick=async()=>{
     if(!latestEmail) return;
     const pending=JSON.parse(localStorage.getItem(pendingKey(latestEmail))||'null');
     if(!pending || !pending.email) return;
-    const {data:{session},error}=await db.auth.getSession();
+    const {data:{session},error}=await requireDatabase().auth.getSession();
     if(error) throw error;
     // Only continue automatically when the matching owner is already signed in.
     if(session?.user?.email && normalizedEmail(session.user.email)===latestEmail){
@@ -710,7 +792,7 @@ $('resetOwnerPassword').onclick=async()=>{
 })();
 
 const bookingText={
-sr:{eyebrow:'ZA MUŠTERIJE',title:'Pronađite salon i zakažite termin',intro:'Bez registracije i bez imejl adrese. Potrebni su samo ime i telefon.',salon:'Salon',service:'Usluga',date:'Datum',time:'Slobodan termin',name:'Ime i prezime',phone:'Broj telefona',submit:'Potvrdi rezervaciju',navBook:'Zakaži termin',navOwner:'Registracija salona',navLogin:'Prijava vlasnika',chooseSalon:'Izaberite salon',chooseService:'Izaberite uslugu',chooseDate:'Izaberite datum',chooseTime:'Izaberite slobodan termin',noSalons:'Trenutno nema aktivnih salona. Vlasnik prvo mora da završi registraciju na HTTPS adresi aplikacije.',noServices:'Ovaj salon još nema objavljene usluge.',noSlots:'Nema slobodnih termina za izabrani datum. Izaberite drugi datum.',booked:'Rezervacija je uspešno poslata salonu.',bookingError:'Rezervacija nije uspela: ',loading:'Učitavanje…',noHours:'Vlasnik još nije podesio radno vreme za ovaj dan.',loadError:'Greška pri učitavanju',httpsNotice:'Registracija salona još nije završena na javnoj HTTPS adresi.',requiredBooking:'Unesite sve podatke i izaberite slobodan termin.',bookingNumber:'Broj rezervacije:',hoursRule:'Proverite radno vreme: vreme zatvaranja mora biti posle otvaranja.'},
+sr:{eyebrow:'ZA KLIJENTE',title:'Pronađite salon i zakažite termin',intro:'Bez registracije i e-mail adrese. Potrebni su samo ime i broj telefona.',salon:'Salon',service:'Usluga',date:'Datum',time:'Slobodan termin',name:'Ime i prezime',phone:'Broj telefona',submit:'Potvrdite rezervaciju',navBook:'Zakažite termin',navOwner:'Registracija salona',navLogin:'Prijava vlasnika',chooseSalon:'Izaberite salon',chooseService:'Izaberite uslugu',chooseDate:'Izaberite datum',chooseTime:'Izaberite slobodan termin',noSalons:'Trenutno nema aktivnih salona. Vlasnik prvo mora da završi registraciju na javnoj HTTPS adresi aplikacije.',noServices:'Ovaj salon još nije objavio usluge.',noSlots:'Za izabrani datum nema slobodnih termina. Izaberite drugi datum.',booked:'Zahtev za rezervaciju uspešno je poslat salonu.',bookingError:'Rezervacija nije uspela: ',loading:'Učitavanje…',noHours:'Vlasnik još nije podesio radno vreme za ovaj dan.',loadError:'Greška pri učitavanju',httpsNotice:'Registracija salona još nije završena na javnoj HTTPS adresi.',requiredBooking:'Unesite sve podatke i izaberite slobodan termin.',bookingNumber:'Broj rezervacije:',hoursRule:'Proverite radno vreme: vreme zatvaranja mora biti posle vremena otvaranja.'},
 en:{eyebrow:'FOR CUSTOMERS',title:'Find a salon and book an appointment',intro:'No account and no email required. Just your name and phone number.',salon:'Salon',service:'Service',date:'Date',time:'Available time',name:'Full name',phone:'Phone number',submit:'Confirm booking',navBook:'Book an appointment',navOwner:'Register a salon',navLogin:'Owner sign in',chooseSalon:'Choose a salon',chooseService:'Choose a service',chooseDate:'Choose a date',chooseTime:'Choose an available time',noSalons:'There are no active salons yet. A salon owner must first complete registration on the app’s HTTPS address.',noServices:'This salon has no published services yet.',noSlots:'No available appointments on this date. Please choose another date.',booked:'Your appointment request was sent successfully.',bookingError:'Booking failed: ',loading:'Loading…',noHours:'The salon owner has not configured opening hours for this day.',loadError:'Loading error',httpsNotice:'Salon registration has not yet been completed at the public HTTPS address.',requiredBooking:'Enter all details and choose an available time.',bookingNumber:'Booking number:',hoursRule:'Check the opening hours: closing time must be later than opening time.'},
 de:{eyebrow:'FÜR KUNDEN',title:'Salon finden und Termin buchen',intro:'Keine Registrierung und keine E-Mail erforderlich. Nur Name und Telefonnummer.',salon:'Salon',service:'Dienstleistung',date:'Datum',time:'Freie Zeit',name:'Vor- und Nachname',phone:'Telefonnummer',submit:'Buchung bestätigen',navBook:'Termin buchen',navOwner:'Salon registrieren',navLogin:'Inhaber-Anmeldung',chooseSalon:'Salon auswählen',chooseService:'Dienstleistung auswählen',chooseDate:'Datum auswählen',chooseTime:'Freie Zeit auswählen',noSalons:'Es gibt noch keine aktiven Salons.',noServices:'Dieser Salon hat noch keine Leistungen veröffentlicht.',noSlots:'An diesem Datum sind keine Termine frei. Bitte wählen Sie ein anderes Datum.',booked:'Ihre Terminanfrage wurde erfolgreich gesendet.',bookingError:'Buchung fehlgeschlagen: ',loading:'Wird geladen…',noHours:'Der Saloninhaber hat die Öffnungszeiten für diesen Tag noch nicht festgelegt.',loadError:'Fehler beim Laden',httpsNotice:'Die Salonregistrierung wurde noch nicht unter der öffentlichen HTTPS-Adresse abgeschlossen.',requiredBooking:'Bitte geben Sie alle Angaben ein und wählen Sie einen freien Termin.',bookingNumber:'Buchungsnummer:',hoursRule:'Bitte prüfen Sie die Öffnungszeiten: Die Schließzeit muss nach der Öffnungszeit liegen.'},
 fr:{eyebrow:'POUR LES CLIENTS',title:'Trouvez un salon et prenez rendez-vous',intro:'Aucun compte ni e-mail requis. Votre nom et votre téléphone suffisent.',salon:'Salon',service:'Prestation',date:'Date',time:'Horaire disponible',name:'Nom complet',phone:'Téléphone',submit:'Confirmer le rendez-vous',navBook:'Prendre rendez-vous',navOwner:'Inscrire un salon',navLogin:'Connexion propriétaire',chooseSalon:'Choisir un salon',chooseService:'Choisir une prestation',chooseDate:'Choisir une date',chooseTime:'Choisir un horaire',noSalons:'Aucun salon actif pour le moment.',noServices:'Ce salon n’a pas encore publié de prestations.',noSlots:'Aucun créneau disponible à cette date. Choisissez une autre date.',booked:'Votre demande de rendez-vous a été envoyée.',bookingError:'Échec de la réservation : ',loading:'Chargement…',noHours:'Le propriétaire n’a pas encore défini les horaires de ce jour.',loadError:'Erreur de chargement'},
@@ -732,10 +814,65 @@ sl:{eyebrow:'ZA STRANKE',title:'Poiščite salon in rezervirajte termin',intro:'
 mk:{eyebrow:'ЗА КЛИЕНТИ',title:'Пронајдете салон и закажете термин',intro:'Не е потребна регистрација или е-пошта. Потребни се само име и телефон.',salon:'Салон',service:'Услуга',date:'Датум',time:'Слободен термин',name:'Име и презиме',phone:'Телефонски број',submit:'Потврди резервација',navBook:'Закажи термин',navOwner:'Регистрација на салон',navLogin:'Најава за сопственик',chooseSalon:'Изберете салон',chooseService:'Изберете услуга',chooseDate:'Изберете датум',chooseTime:'Изберете слободен термин',noSalons:'Сè уште нема активни салони.',noServices:'Овој салон сè уште нема објавено услуги.',noSlots:'Нема слободни термини за овој датум. Изберете друг датум.',booked:'Барањето за термин е успешно испратено.',bookingError:'Резервацијата не успеа: ',loading:'Се вчитува…',noHours:'Сопственикот сè уште нема поставено работно време за овој ден.',loadError:'Грешка при вчитување'},
 zh:{eyebrow:'顾客预约',title:'查找美容院并预约',intro:'无需注册，也无需电子邮箱。只需填写姓名和电话号码。',salon:'美容院',service:'服务',date:'日期',time:'可预约时间',name:'姓名',phone:'电话号码',submit:'确认预约',navBook:'预约',navOwner:'美容院注册',navLogin:'业主登录',chooseSalon:'选择美容院',chooseService:'选择服务',chooseDate:'选择日期',chooseTime:'选择可预约时间',noSalons:'目前没有已登记的营业美容院。',noServices:'该美容院尚未发布服务。',noSlots:'所选日期没有空闲时段，请选择其他日期。',booked:'预约已成功发送给美容院。',bookingError:'预约失败：',loading:'正在加载…',noHours:'美容院尚未设置该日营业时间。',loadError:'加载错误'}
 };
-function ui(key){const t=bookingText[customerLanguage]||bookingText.en;return t[key]??bookingText.en[key]??key}
+const bookingSupplementText={
+ fr:{httpsNotice:'L’inscription du salon n’a pas encore été finalisée à l’adresse HTTPS publique.',requiredBooking:'Renseignez tous les champs et choisissez un créneau disponible.',bookingNumber:'Numéro de réservation :',hoursRule:'Vérifiez les horaires : l’heure de fermeture doit être postérieure à l’heure d’ouverture.'},
+ es:{httpsNotice:'El registro del salón aún no se ha completado en la dirección HTTPS pública.',requiredBooking:'Completa todos los campos y elige una hora disponible.',bookingNumber:'Número de reserva:',hoursRule:'Comprueba el horario: la hora de cierre debe ser posterior a la de apertura.'},
+ it:{httpsNotice:'La registrazione del salone non è ancora stata completata all’indirizzo HTTPS pubblico.',requiredBooking:'Inserisci tutti i dati e scegli un orario disponibile.',bookingNumber:'Numero di prenotazione:',hoursRule:'Controlla gli orari: la chiusura deve essere successiva all’apertura.'},
+ nl:{httpsNotice:'De salonregistratie is nog niet voltooid op het openbare HTTPS-adres.',requiredBooking:'Vul alle gegevens in en kies een beschikbaar tijdstip.',bookingNumber:'Reserveringsnummer:',hoursRule:'Controleer de openingstijden: de sluitingstijd moet na de openingstijd liggen.'},
+ pt:{httpsNotice:'O registo do salão ainda não foi concluído no endereço HTTPS público.',requiredBooking:'Preencha todos os dados e escolha um horário disponível.',bookingNumber:'Número da marcação:',hoursRule:'Verifique o horário: a hora de fecho tem de ser posterior à hora de abertura.'},
+ el:{httpsNotice:'Η εγγραφή του σαλονιού δεν έχει ολοκληρωθεί ακόμη στη δημόσια διεύθυνση HTTPS.',requiredBooking:'Συμπληρώστε όλα τα στοιχεία και επιλέξτε διαθέσιμη ώρα.',bookingNumber:'Αριθμός κράτησης:',hoursRule:'Ελέγξτε το ωράριο: η ώρα κλεισίματος πρέπει να είναι μετά την ώρα έναρξης.'},
+ tr:{httpsNotice:'Salon kaydı herkese açık HTTPS adresinde henüz tamamlanmadı.',requiredBooking:'Tüm bilgileri girin ve uygun bir saat seçin.',bookingNumber:'Rezervasyon numarası:',hoursRule:'Çalışma saatlerini kontrol edin: kapanış saati açılış saatinden sonra olmalıdır.'},
+ pl:{httpsNotice:'Rejestracja salonu nie została jeszcze zakończona pod publicznym adresem HTTPS.',requiredBooking:'Wpisz wszystkie dane i wybierz wolny termin.',bookingNumber:'Numer rezerwacji:',hoursRule:'Sprawdź godziny otwarcia: godzina zamknięcia musi być późniejsza niż godzina otwarcia.'},
+ cs:{httpsNotice:'Registrace salonu ještě nebyla dokončena na veřejné HTTPS adrese.',requiredBooking:'Vyplňte všechny údaje a vyberte volný termín.',bookingNumber:'Číslo rezervace:',hoursRule:'Zkontrolujte otevírací dobu: čas zavření musí být později než čas otevření.'},
+ sv:{httpsNotice:'Salongsregistreringen har ännu inte slutförts på den offentliga HTTPS-adressen.',requiredBooking:'Fyll i alla uppgifter och välj en ledig tid.',bookingNumber:'Bokningsnummer:',hoursRule:'Kontrollera öppettiderna: stängningstiden måste vara senare än öppningstiden.'},
+ no:{httpsNotice:'Salongregistreringen er ennå ikke fullført på den offentlige HTTPS-adressen.',requiredBooking:'Fyll inn alle opplysningene og velg en ledig tid.',bookingNumber:'Bestillingsnummer:',hoursRule:'Kontroller åpningstidene: stengetiden må være senere enn åpningstiden.'},
+ da:{httpsNotice:'Salonregistreringen er endnu ikke afsluttet på den offentlige HTTPS-adresse.',requiredBooking:'Udfyld alle oplysninger, og vælg et ledigt tidspunkt.',bookingNumber:'Bookingnummer:',hoursRule:'Kontrollér åbningstiderne: lukketiden skal være senere end åbningstiden.'},
+ hr:{httpsNotice:'Registracija salona još nije dovršena na javnoj HTTPS adresi.',requiredBooking:'Unesite sve podatke i odaberite slobodan termin.',bookingNumber:'Broj rezervacije:',hoursRule:'Provjerite radno vrijeme: vrijeme zatvaranja mora biti nakon vremena otvaranja.'},
+ bs:{httpsNotice:'Registracija salona još nije završena na javnoj HTTPS adresi.',requiredBooking:'Unesite sve podatke i izaberite slobodan termin.',bookingNumber:'Broj rezervacije:',hoursRule:'Provjerite radno vrijeme: vrijeme zatvaranja mora biti poslije vremena otvaranja.'},
+ cnr:{httpsNotice:'Registracija salona još nije završena na javnoj HTTPS adresi.',requiredBooking:'Unesite sve podatke i izaberite slobodan termin.',bookingNumber:'Broj rezervacije:',hoursRule:'Provjerite radno vrijeme: vrijeme zatvaranja mora biti nakon vremena otvaranja.'},
+ sl:{httpsNotice:'Registracija salona še ni zaključena na javnem naslovu HTTPS.',requiredBooking:'Vnesite vse podatke in izberite prost termin.',bookingNumber:'Številka rezervacije:',hoursRule:'Preverite delovni čas: ura zaprtja mora biti poznejša od ure odprtja.'},
+ mk:{httpsNotice:'Регистрацијата на салонот сè уште не е завршена на јавната HTTPS-адреса.',requiredBooking:'Внесете ги сите податоци и изберете слободен термин.',bookingNumber:'Број на резервација:',hoursRule:'Проверете го работното време: времето на затворање мора да биде подоцна од времето на отворање.'},
+ zh:{httpsNotice:'沙龙尚未在公开的 HTTPS 地址完成注册。',requiredBooking:'请填写所有信息并选择可预约的时段。',bookingNumber:'预约编号：',hoursRule:'请检查营业时间：结束时间必须晚于开始时间。'}
+};
+const databaseUnavailableText={
+ sr:'Usluga trenutno nije dostupna. Proverite internet vezu i osvežite stranicu.',
+ en:'The service is unavailable. Check your internet connection and refresh the page.',
+ de:'Der Dienst ist derzeit nicht verfügbar. Prüfen Sie Ihre Internetverbindung und laden Sie die Seite neu.',
+ fr:'Le service est momentanément indisponible. Vérifiez votre connexion Internet et actualisez la page.',
+ es:'El servicio no está disponible en este momento. Comprueba tu conexión a Internet y vuelve a cargar la página.',
+ it:'Il servizio non è al momento disponibile. Controlla la connessione Internet e ricarica la pagina.',
+ nl:'De dienst is momenteel niet beschikbaar. Controleer uw internetverbinding en vernieuw de pagina.',
+ pt:'O serviço está indisponível de momento. Verifique a ligação à Internet e atualize a página.',
+ el:'Η υπηρεσία δεν είναι προσωρινά διαθέσιμη. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο και ανανεώστε τη σελίδα.',
+ tr:'Hizmet şu anda kullanılamıyor. İnternet bağlantınızı kontrol edip sayfayı yenileyin.',
+ pl:'Usługa jest obecnie niedostępna. Sprawdź połączenie z internetem i odśwież stronę.',
+ cs:'Služba je momentálně nedostupná. Zkontrolujte připojení k internetu a obnovte stránku.',
+ sv:'Tjänsten är inte tillgänglig just nu. Kontrollera internetanslutningen och uppdatera sidan.',
+ no:'Tjenesten er ikke tilgjengelig akkurat nå. Kontroller internettilkoblingen og last inn siden på nytt.',
+ da:'Tjenesten er ikke tilgængelig lige nu. Kontrollér internetforbindelsen, og genindlæs siden.',
+ hr:'Usluga trenutačno nije dostupna. Provjerite internetsku vezu i osvježite stranicu.',
+ bs:'Usluga trenutno nije dostupna. Provjerite internet vezu i osvježite stranicu.',
+ cnr:'Usluga trenutno nije dostupna. Provjerite internet vezu i osvježite stranicu.',
+ sl:'Storitev trenutno ni na voljo. Preverite internetno povezavo in osvežite stran.',
+ mk:'Услугата моментално не е достапна. Проверете ја интернет-врската и освежете ја страницата.',
+ zh:'服务暂时不可用。请检查网络连接并刷新页面。'
+};
+function ui(key){const t=bookingText[customerLanguage]||bookingText.en;return t[key]??bookingSupplementText[customerLanguage]?.[key]??bookingText.en[key]??key}
 const ownerUiText={sr:{signedIn:'Prijavljeni ste kao',owner:'vlasnik',loadError:'Ne mogu da učitam salone:',noSalon:'Za ovaj nalog još nije registrovan salon.',appointmentsError:'Greška pri učitavanju rezervacija:',noAppointments:'Još nema rezervacija.',customer:'Mušterija',service:'Usluga'},en:{signedIn:'Signed in as',owner:'owner',loadError:'Could not load salons:',noSalon:'No salon has been registered for this account yet.',appointmentsError:'Could not load appointments:',noAppointments:'There are no appointments yet.',customer:'Customer',service:'Service'},de:{signedIn:'Angemeldet als',owner:'Inhaber',loadError:'Salons konnten nicht geladen werden:',noSalon:'Für dieses Konto wurde noch kein Salon registriert.',appointmentsError:'Termine konnten nicht geladen werden:',noAppointments:'Es gibt noch keine Termine.',customer:'Kunde',service:'Dienstleistung'}};
 function ownerUi(key){return ownerUiText[language]?.[key]??ownerUiText.en[key]??key}
-function translateBookingUI(){document.documentElement.lang=customerLanguage==='zh'?'zh-CN':customerLanguage;const t=bookingText[customerLanguage]||bookingText.en;const map={bookingEyebrow:'eyebrow',bookingTitle:'title',bookingIntro:'intro',bookSalonLabel:'salon',bookServiceLabel:'service',bookDateLabel:'date',bookTimeLabel:'time',customerNameLabel:'name',customerPhoneLabel:'phone',bookSubmit:'submit',navBook:'navBook',navOwner:'navOwner',navLogin:'navLogin'};Object.entries(map).forEach(([id,key])=>{if($(id))$(id).textContent=t[key]});if($('bookSalon').options.length)$('bookSalon').options[0].textContent=t.chooseSalon;if($('bookService').options.length&&!$('bookService').value)$('bookService').options[0].textContent=t.chooseService;if($('bookTime').options.length&&!$('bookTime').value)$('bookTime').options[0].textContent=t.chooseTime;}
+function translateBookingUI(){
+ const isBookingOpen=!$('customerPanel').classList.contains('hidden');
+ if(isBookingOpen)document.documentElement.lang=customerLanguage==='zh'?'zh-CN':customerLanguage;
+ const t=bookingText[customerLanguage]||bookingText.en;
+ const map={bookingEyebrow:'eyebrow',bookingTitle:'title',bookingIntro:'intro',bookSalonLabel:'salon',bookServiceLabel:'service',bookDateLabel:'date',bookTimeLabel:'time',customerNameLabel:'name',customerPhoneLabel:'phone',bookSubmit:'submit'};
+ Object.entries(map).forEach(([id,key])=>{if($(id))$(id).textContent=t[key]});
+ if(isBookingOpen){
+  $('navBook').textContent=t.navBook;$('navOwner').textContent=t.navOwner;$('navLogin').textContent=t.navLogin;
+ }
+ if($('bookSalon').options.length)$('bookSalon').options[0].textContent=t.chooseSalon;
+ if($('bookService').options.length&&!$('bookService').value)$('bookService').options[0].textContent=t.chooseService;
+ if($('bookTime').options.length&&!$('bookTime').value)$('bookTime').options[0].textContent=t.chooseTime;
+}
 $('bookingLanguage').addEventListener('change',()=>setManualCustomerLanguage($('bookingLanguage').value));
 function hideMainPanels(){['homePanel','registrationIntro','step1','step2','step3','authPanel','customerPanel','ownerDashboard'].forEach(id=>$(id)?.classList.add('hidden'))}
 function openHome(){hideMainPanels();$('homePanel').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
@@ -755,7 +892,7 @@ async function loadPublicSalons(){
  $('bookingNotice').classList.remove('show');
  $('bookingNotice').textContent='';
  try{
-  const {data,error}=await db.from('salons')
+  const {data,error}=await requireDatabase().from('salons')
     .select('id,name,city,address,currency')
     .eq('is_active',true)
     .order('name');
@@ -773,7 +910,7 @@ async function loadPublicSalons(){
  }catch(error){
   sel.innerHTML=`<option value="">${ui('loadError')}</option>`;
   sel.disabled=true;
-  $('bookingNotice').textContent=ui('bookingError')+(error.message||'Unknown error');
+  $('bookingNotice').textContent=ui('loadError')+': '+(error.message||'Unknown error');
   $('bookingNotice').classList.add('show');
  }
 }
@@ -790,7 +927,7 @@ async function loadPublicServices(){
   return;
  }
  try{
-  const {data,error}=await db.from('services')
+  const {data,error}=await requireDatabase().from('services')
    .select('id,name,price,duration_minutes')
    .eq('salon_id',salonId).order('name');
   if(error) throw error;
@@ -805,7 +942,7 @@ async function loadPublicServices(){
   sel.disabled=false;
  }catch(error){
   sel.innerHTML=`<option value="">${ui('loadError')}</option>`;
-  $('bookingNotice').textContent=ui('bookingError')+(error.message||'Unknown error');
+  $('bookingNotice').textContent=ui('loadError')+': '+(error.message||'Unknown error');
   $('bookingNotice').classList.add('show');
  }
 }
@@ -820,7 +957,7 @@ async function loadPublicSlots(){
   return;
  }
  try{
-  const {data,error}=await db.rpc('get_public_appointment_slots',{
+  const {data,error}=await requireDatabase().rpc('get_public_appointment_slots',{
    p_salon_id:salonId,p_service_id:serviceId,p_appointment_date:date
   });
   if(error) throw error;
@@ -835,7 +972,7 @@ async function loadPublicSlots(){
   sel.disabled=false;
  }catch(error){
   sel.innerHTML=`<option value="">${ui('loadError')}</option>`;
-  $('bookingNotice').textContent=ui('bookingError')+(error.message||'Unknown error');
+  $('bookingNotice').textContent=ui('loadError')+': '+(error.message||'Unknown error');
   $('bookingNotice').classList.add('show');
  }
 }
@@ -846,20 +983,20 @@ $('bookSubmit').onclick=async()=>{
  const args={p_salon_id:$('bookSalon').value,p_service_id:$('bookService').value,p_appointment_date:$('bookDate').value,p_appointment_time:$('bookTime').value,p_customer_name:$('customerName').value.trim(),p_customer_phone:$('customerPhone').value.trim()};
  if(!args.p_salon_id||!args.p_service_id||!args.p_appointment_date||!args.p_appointment_time||args.p_customer_name.length<2||args.p_customer_phone.length<5){$('bookingNotice').textContent=ui('requiredBooking');$('bookingNotice').classList.add('show');return;}
  $('bookSubmit').disabled=true;
- try{const {data,error}=await db.rpc('create_public_appointment',args);if(error)throw error;$('bookingNotice').textContent=ui('booked')+' '+ui('bookingNumber')+' '+data;$('bookingNotice').classList.add('show');$('customerName').value='';$('customerPhone').value='';await loadPublicSlots();}
+ try{const {data,error}=await requireDatabase().rpc('create_public_appointment',args);if(error)throw error;$('bookingNotice').textContent=ui('booked')+' '+ui('bookingNumber')+' '+data;$('bookingNotice').classList.add('show');$('customerName').value='';$('customerPhone').value='';await loadPublicSlots();}
  catch(e){$('bookingNotice').textContent=ui('bookingError')+(e.message||'Unknown error');$('bookingNotice').classList.add('show');await loadPublicSlots();}
  finally{$('bookSubmit').disabled=false;}
 };
 async function loadOwnerDashboard(user){
  hideMainPanels();$('ownerDashboard').classList.remove('hidden');$('ownerWelcome').textContent=ownerUi('signedIn')+' '+(user.email||ownerUi('owner'))+'.';$('ownerSalonList').innerHTML=ui('loading');
- const {data:salons,error}=await db.from('salons').select('id,name,city,currency').eq('owner_id',user.id).order('created_at',{ascending:false});
+ const {data:salons,error}=await requireDatabase().from('salons').select('id,name,city,currency').eq('owner_id',user.id).order('created_at',{ascending:false});
  if(error){$('ownerSalonList').textContent=ownerUi('loadError')+' '+error.message;return;}
  if(!salons?.length){$('ownerSalonList').textContent=ownerUi('noSalon');return;}
  let html='';
  for(const salon of salons){
-  const {data:appointments,error:appError}=await db.from('appointments').select('id,service_id,appointment_date,appointment_time,status,customer_name,customer_phone').eq('salon_id',salon.id).order('appointment_date',{ascending:true}).order('appointment_time',{ascending:true});
+  const {data:appointments,error:appError}=await requireDatabase().from('appointments').select('id,service_id,appointment_date,appointment_time,status,customer_name,customer_phone').eq('salon_id',salon.id).order('appointment_date',{ascending:true}).order('appointment_time',{ascending:true});
   let services={};const ids=[...new Set((appointments||[]).map(a=>a.service_id).filter(Boolean))];
-  if(ids.length){const {data:sv}=await db.from('services').select('id,name').in('id',ids);(sv||[]).forEach(x=>services[x.id]=x.name);}
+  if(ids.length){const {data:sv}=await requireDatabase().from('services').select('id,name').in('id',ids);(sv||[]).forEach(x=>services[x.id]=x.name);}
   html+=`<div class="result-row"><h2>${escapeHtml(salon.name)} — ${escapeHtml(salon.city||'')}</h2>`;
   if(appError)html+='<p>'+escapeHtml(ownerUi('appointmentsError'))+' '+escapeHtml(appError.message)+'</p>';
   else if(!appointments?.length)html+='<p class="hint">'+escapeHtml(ownerUi('noAppointments'))+'</p>';
@@ -868,8 +1005,14 @@ async function loadOwnerDashboard(user){
  }
  $('ownerSalonList').innerHTML=html;
 }
-$('refreshOwner').onclick=async()=>{const {data:{user}}=await db.auth.getUser();if(user)await loadOwnerDashboard(user)};
-$('ownerLogout').onclick=async()=>{await db.auth.signOut();hideMainPanels();openBooking()};
+$('refreshOwner').onclick=async()=>{
+ try{const {data:{user}}=await requireDatabase().auth.getUser();if(user)await loadOwnerDashboard(user);}
+ catch(error){$('ownerNotice').textContent=ownerUi('loadError')+' '+error.message;$('ownerNotice').classList.add('show')}
+};
+$('ownerLogout').onclick=async()=>{
+ try{await requireDatabase().auth.signOut();hideMainPanels();openBooking();}
+ catch(error){$('ownerNotice').textContent=ownerUi('loadError')+' '+error.message;$('ownerNotice').classList.add('show')}
+};
 for(let day=0;day<7;day++)$('closed-'+day).addEventListener('change',e=>{$('open-'+day).disabled=e.target.checked;$('close-'+day).disabled=e.target.checked});
 
 const savedCountry=localStorage.getItem('myAppointmentOwnerCountry')||localStorage.getItem('myAppointmentSelectedCountry');
